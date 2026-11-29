@@ -1,6 +1,9 @@
 TODO:
-1. Ajeitar o mapa (ele está desenhado na vertical)
-2. Desenhar os diferentes elementos do mapa
+FEITO 1. Ajeitar o mapa (ele está desenhado na vertical)
+FEITO 2. Desenhar os diferentes elementos do mapa
+FEITO 3. Fazer movimentacao do jogador
+FEITO 4. Fazer colisao do jogador
+FEITO 5. Fazer coletaveis e vitoria do jogo
 
 -----
 
@@ -15,7 +18,25 @@ Não precisamos nos preocupar com menu e outros detalhes agora, depois podemos i
 O raylib parece não ter uma maneira padrão de construir uma grade de células, portanto devemos utilizar uma matriz pra representar a grade e o estado de cada célula, e utilizar o raylib para fazer uma representação gŕafica dessa grade. 
 
 
-####Update!
+##Update!
 
 Já fiz o main.c ler um arquivo de texto (mapa.txt) e desenhar o mapa na tela.
 O problema é que o mapa está na vertical, e ainda não descubri o porquê...
+
+##Update! 
+
+Ja fizemos a base fundamental do jogo: desenho do mapa, movimentacao e colisao do jogador, interacao do jogador com elementos do mapa
+
+O que falta?
+- decoracao, o jogo esta muito simples
+- modularizar o codigo, esta tudo dentro do main.c e esta tudo implementado direto na funcao main
+- organizar o codigo, o codigo esta "macarronico", eh necessario deixar o codigo mais legivel, separar a main em outras funcoes, adicionar comentarios
+- relatorio do trabalho, temos que fazer o relatorio tecnico e individual, mais sobre em "Relatorio"
+
+###Relatorio
+
+Para que tenhamos material para escrever o relatorio, acho que éh uma boa pratica cada um de nos fazer um proto-relatorio: um arquivo/documento em que nos dizemos nosso planejamento antes da implementacao, e falamos sobre a implementacao completa que fizemos. Esse relatorio pode ser algo meio cru (sem muito formalismo), algo como um diário, em que nos escrevemos o que planejamos e fizemos em cada sessao de codigo. 
+
+Esse "diario" servira para compor o relatorio individual e o relatorio tecnico (talvez ateh um pouco do README.md), para que a gente nao chegue na hora de escrever o relatorio e nao tenhamos assunto para falar. Com esses "diarios" vamos ter assunto para falar nos relatorios.
+  
+
