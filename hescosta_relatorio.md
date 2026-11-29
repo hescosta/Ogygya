@@ -23,7 +23,10 @@ Bom, comecei entao por tentar desenhar algo na tela em forma de uma grade, uma t
 
 O "consegui" esta entre aspas pois o desenho nao estava como eu queria. O mapa estava desenhado na vertical, o que me fez começar a desenvolver metodos para debugar o codigo. Nao sabia onde estava o problema, se a matriz que carrega o mapa estava invertida, ou se na parte de desenhar, dentro dos loops "for", que o desenho estava saindo invertido. Escrevi a funcao print_matrix que imprime no terminal o conteudo da matriz. Enquanto escrevia essa funcao, pensei que não seria uma boa ideia declarar varias funcoes auxiliares, que não têm tanta relaçao com loop principal do jogo, entao decidi criar o header mapa.h e o arquivo mapa.c. Nesses arquivos escrevi uma constante e a funcao print_matrix. [chegando no presente] Ate agora nao coloquei mais nada nesse header e arquivo .c, mas pelo menos foi uma tentativa de modularizar o nosso codigo.
 
+Além disso, renomeei o menu.c (que era onde essas modificaçoes estavam sendo feitas) para main.c e acabei com a funcionalidade de menu do nosso jogo, momentaneamente. O menu.c esta são e salvo em commits passados.
+
 Enfim, nesse momento, o nosso codigo abria uma janela com o mapa desenhado na vertical, e a aparencia do mapa era quadrados amarelos para as paredes, quadrados vermelhos e o resto (espaço vazio, coletaveis, o jogador). Esses foram os acontecimentos do dia 24.
+
 
 
 
