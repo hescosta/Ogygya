@@ -36,3 +36,12 @@ No dia 27 nos reunimos em call e começamos a planejar como iriamos fazer a game
 
 A primeira funcionalidade a ser implementada era a movimentaçao, assim pesquisamos as funçoes do raylib de entrada do teclado 
 
+## indentação e comentário 29/11
+
+Ontem e hoje comecei a escrever esse relatório . Já que o trabalho requer um relatorio tecnico e individual de cada membro da dupla, decidi começar a relatar tudo que esta acontecendo durante o desenvolvimento, assim teremos algum material para nos basear na hora de excrever os relatorios de verdade.
+
+Enfim, além de escrever relatorios, hoje também tomei um pouco de tempo para ajeitar o codigo que escrevemos no dia 27. No inicio de um projeto, é meio difícil saber exatamente como modularizar o codigo, pelo menos pra mim, entao, para nao perder tempo pensando na modularização (funções, cabeçalhos), decidimos escrever tudo na função main e modularizar depois. Devido a isso, nosso codigo está bem feio, eu diria "macarrônico", é um codigo espaguete, e por causa disso resolvi organizar ele hoje. Identei e coloquei comentarios. 
+
+Além disso, ver o código nesse estado já me fez pensar em possíveis funções e outras maneiras de organizar o código. Há varios comandos longos que são apenas desenhar algo na tela dado uma posição, talvez dê para fazer uma função pra isso. Há muita repetição de codigo em certas partes, por exemplo quando o jogador consegue a habilidade de destruir paredes, o fluxo do jogo é divergido com um if que verifica o estado do jogador, e dentro desse if há o mesmo codigo que faz a movimentação e gasto de energia do jogador. Com certeza há uma maneira melhor de fazer isso, talvez com um switch case + funçoes, ou qualquer outro design que seja melhor, valhe a pena pesquisar um pouco mais sobre isso. 
+
+
