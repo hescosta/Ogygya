@@ -13,7 +13,7 @@ Pegamos o exemplo mais simples do site da Raylib: o exemplo de abertura de janel
 
 Mais tarde, no dia 11 de novembro, tentei fazer utilizar o VS Code para programar, e configurei alguns itens da pasta .vscode que agora esta presente no nosso repositorio. No fim das contas, nao utilizamos o vscode, mas decidi relatar aqui mesmo assim.
 
-## Lendo o mapa.txt e desenhando elementos do jogo
+## Densenhado mapa e lendo arquivo de texto
 
 No dia 24 de novembro, vi que estava bem perto da data de entrega, e me pus para trabalhar. Para organizar a efetuacao do trabalho, criei o arquivo TODO.md que listava as coisas que deveriam ser feitas em dado momento do trabalho e em que prioridade. O TODO.md era alterado regularmente conforme o trabalho ia avancando e as prioridades iam mudando. 
 
@@ -28,5 +28,11 @@ Além disso, renomeei o menu.c (que era onde essas modificaçoes estavam sendo f
 Enfim, nesse momento, o nosso codigo abria uma janela com o mapa desenhado na vertical, e a aparencia do mapa era quadrados amarelos para as paredes, quadrados vermelhos e o resto (espaço vazio, coletaveis, o jogador). Esses foram os acontecimentos do dia 24.
 
 
+## Montando a gameplay basica
 
+No dia 27 nos reunimos em call e começamos a planejar como iriamos fazer a gameplay basica do jogo (movimento do jogador, colisao, coleta de itens, ocorrencia de eventos). Antes de começar a programar, gastamos um tempo resolvendo problemas de compatibilidade entre Linux e Windows. A Raylib, e desenvolvimento na liguagem c em geral, possui como "habitat natural" de funcionamento e desenvolvimento sistemas operacionais do tipo Unix (como linux, MacOS, FreeBSD, MINIX), e isso faz a programação com a Raylib ser direta e simples em sistemas Linux (como o meu), que eh o contrario no Windows. Minha dupla utiliza o Windows 11, e foi necessario instalar algumas ferramentas de compatibilidade para garantir a compilação e funcionamento correto do jogo na maquina da minha dupla. Ele instalou o MSYS2, que eh uma coleçao de programas para desenvolvimento em Windows utilizando ferramentas de estilo unix. Dessa forma, minha dupla conseguiu instalar o gcc (Gnu Compiler Collection), a Raylib, e o git por meio do gerenciador de pacotes do MSYS2, o "pacman". Dessa forma, ele conseguiu compilar o codigo "c" com a Raylib e efetuar o _workflow_ de git e github. 
+
+ Antes disso, relatei o problema do mapa estar sendo desenhado na vertical e minha dupla se pôs a resolver o problema. Enquanto isso estava pensando em como fazer uma representação do jogador, talvez como apenas um vetor de 2 elementos para guardar a posiçao, mas se demonstrou muito mais util representar o jogador como uma struct Player (com os atributos posx, posy, energia, cor, e habilidade). Depois de resolvido o problema do mapa, minha dupla implementou o struct Player e criou uma instancia de Player: o "player" com p minusculo. 
+
+A primeira funcionalidade a ser implementada era a movimentaçao, assim pesquisamos as funçoes do raylib de entrada do teclado 
 
