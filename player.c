@@ -1,5 +1,30 @@
 #include "player.h"
 
+// colocar na player.h depois
+void TiraEnergia(Player *p1){
+	p1->energia -= 1;
+}
+
+// colocar na player.h depois
+void Move(Player *player, char matrix[][MAPA_MAX]){
+	if(IsKeyPressed(KEY_W)){ 
+		matrix[player->posy][player->posx] = '.';
+		player->posy = player->posy -1 ;
+	}
+	if(IsKeyPressed(KEY_S)){ 
+		matrix[player->posy][player->posx] = '.' ;	
+		player->posy = player->posy +1 ; 
+	}
+	if(IsKeyPressed(KEY_A)){ 
+		matrix[player->posy][player->posx] = '.' ;	
+		player->posx = player->posx -1 ; 
+	} 
+	if(IsKeyPressed(KEY_D)){ 
+		matrix[player->posy][player->posx] = '.' ;	
+		player->posx = player->posx +1 ; 
+	}
+}
+
 int EhValido(Player p1, char matrix[][MAPA_MAX]){
 
 	if (IsKeyPressed(KEY_W) && matrix[p1.posy-1][p1.posx] == '#'){

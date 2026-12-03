@@ -69,6 +69,7 @@ int main(void)
 			printf("posx: %d\n",player.posx);
 			printf("posy: %d\n",player.posy);
 			printf("Movimento valido\n");
+			print_matrix(alt, larg, matrix);
 		}
 
 		// Desenhado elementos do mapa (parede, chao, itens, jogador)
@@ -109,38 +110,11 @@ int main(void)
 		//  talvez implementar switch cases
 		// que mudam com base num estado do jogo
 		if(player.habilidade == 1) {
-			if(IsKeyPressed(KEY_W)){ 
-				player.posy = player.posy -1 ; 
-				player.energia = player.energia-1;
-			}
-			if(IsKeyPressed(KEY_S)){ 
-				player.posy = player.posy +1 ; 
-				player.energia = player.energia-1;
-			}
-			if(IsKeyPressed(KEY_A)){ 
-				player.posx = player.posx -1 ; 
-				player.energia = player.energia-1;
-			} 
-			if(IsKeyPressed(KEY_D)){ 
-				player.posx = player.posx +1 ; 
-				player.energia = player.energia-1;}
-		}else if( 1==1){
-			if(IsKeyPressed(KEY_W) && matrix[player.posy-1][player.posx] != '#'){ 
-				player.posy = player.posy -1 ; 
-				player.energia = player.energia-1;
-			}
-			if(IsKeyPressed(KEY_S) && matrix[player.posy+1][player.posx] != '#'){ 
-				player.posy = player.posy +1 ; 
-				player.energia = player.energia-1;
-			}
-			if(IsKeyPressed(KEY_A) && matrix[player.posy][player.posx-1] != '#'){ 
-				player.posx = player.posx -1 ; 
-				player.energia = player.energia-1;
-			} 
-			if(IsKeyPressed(KEY_D) && matrix[player.posy][player.posx+1] != '#'){ 
-				player.posx = player.posx +1 ; 
-				player.energia = player.energia-1;
-			}
+			Move(&player, matrix);
+			TiraEnergia(&player);
+		}else if(EhValido(player, matrix)){
+			Move(&player, matrix);
+			TiraEnergia(&player);
 		}
 	
 		DrawRectangle(player.posx*90, player.posy*90, 90, 90, player.cor);
