@@ -1,19 +1,10 @@
-#include "raylib.h"
 #include <stdio.h>
+#include "raylib.h"
 #include "mapa.h"
-#include <time.h>
+#include "player.h"
+
 #define CC  (Color){52, 56, 66, 255 }      // Cinza para Caverna
 #define MT  (Color){ 122, 86, 62, 255 }      // Marrom de Trilha
-					     
-typedef struct {
-	int	posx; 
-	int	posy;
-	int energia;
-	int cristais;
-	Color cor;
-	int habilidade;
-}Player;
-
 
 int main(void)
 {
@@ -72,7 +63,14 @@ int main(void)
         	BeginDrawing();
         	ClearBackground(RAYWHITE);
 
-	
+		//deletar depois
+		// Player p2 = {1, 1, 10, 3, MT, 1};
+		if(EhValido(player, matrix)){
+			printf("posx: %d\n",player.posx);
+			printf("posy: %d\n",player.posy);
+			printf("Movimento valido\n");
+		}
+
 		// Desenhado elementos do mapa (parede, chao, itens, jogador)
 		desenha_mapa(larg, alt, matrix);
 
