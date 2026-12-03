@@ -34,7 +34,11 @@ No dia 27 nos reunimos em call e começamos a planejar como iriamos fazer a game
 
  Antes disso, relatei o problema do mapa estar sendo desenhado na vertical e minha dupla se pôs a resolver o problema. Enquanto isso estava pensando em como fazer uma representação do jogador, talvez como apenas um vetor de 2 elementos para guardar a posiçao, mas se demonstrou muito mais util representar o jogador como uma struct Player (com os atributos posx, posy, energia, cor, e habilidade). Depois de resolvido o problema do mapa, minha dupla implementou o struct Player e criou uma instancia de Player: o "player" com p minusculo. 
 
-A primeira funcionalidade a ser implementada era a movimentaçao, assim pesquisamos as funçoes do raylib de entrada do teclado 
+A primeira funcionalidade a ser implementada era a movimentaçao, assim pesquisamos as funçoes do raylib de entrada do teclado (IsKeyPressed) e fizemos uma cascata de 'if's para fazer a movimentação. Depois, implementamos a colisão, em que modificamos a cascata da movimentação adicinando que para se mover o destino não pode ser uma parede ('#'). Depois adicionamos a energia, declarando uma variável e decrescendo-a a cada movimento, que foi só adicionar uma linha em cada 'if'. Em seguda, a interação com os elementos do mapa, também foi só adicionar uma ação para cada interação, e depois reverter o espaço do item para um espaço vazio. E, por ùltimo, adicionar a vitória e o evento especial. A vitória ocorre quando o jogador chega na chegada com pelo menos 3 cristais. A derrota ocorre quando a energia acaba antes da vitória, o que faz o jogo fechar.
+
+O evento especial foi um pouco complicado de implementar. Nossa ideia de evento especial foi: "E se o jogador pudesse destruir uma parede com o evento especial?". Daí veio o momento em que nosso código se demonstrou ser não tão otimizado com tal mudança. O nosso jogador deveria mudar para um estado em que ele não tem colisão, muda de cor, pode destruir apenas um bloco, e depois voltar ao normal. Para produzir esse efeito de mudança de estado, fizemos um bloco de condicionais paralelas ao bloco de movimentação. Os dois blocos possuem quase o mesmo código, só que um verifica para colisão, enquanto o outro não. Essa bloco condicional paralelo só é ativado quando o player possui em seu campo 'habilidade' (definido na struct 'Player') o valor 1, depois que uma parede é destruida, o valor volta para 0.
+
+Esse evento especial nos fez repetir muito código, o que deixou a main grande e pouco legível. Para que não demorássemos demais planejando o nosso código, decidimos implementar tudo na main (basicamente dando um 'dump' das nossas ideias de implementação) e depois ir modularizando e refinando. Bom, a parte básica já foi feita, agora falta modularizar e decorar mais o jogo.  
 
 ## indentação e comentário 29/11
 
@@ -42,6 +46,21 @@ Ontem e hoje comecei a escrever esse relatório . Já que o trabalho requer um r
 
 Enfim, além de escrever relatorios, hoje também tomei um pouco de tempo para ajeitar o codigo que escrevemos no dia 27. No inicio de um projeto, é meio difícil saber exatamente como modularizar o codigo, pelo menos pra mim, entao, para nao perder tempo pensando na modularização (funções, cabeçalhos), decidimos escrever tudo na função main e modularizar depois. Devido a isso, nosso codigo está bem feio, eu diria "macarrônico", é um codigo espaguete, e por causa disso resolvi organizar ele hoje. Identei e coloquei comentarios. 
 
-Além disso, ver o código nesse estado já me fez pensar em possíveis funções e outras maneiras de organizar o código. Há varios comandos longos que são apenas desenhar algo na tela dado uma posição, talvez dê para fazer uma função pra isso. Há muita repetição de codigo em certas partes, por exemplo quando o jogador consegue a habilidade de destruir paredes, o fluxo do jogo é divergido com um if que verifica o estado do jogador, e dentro desse if há o mesmo codigo que faz a movimentação e gasto de energia do jogador. Com certeza há uma maneira melhor de fazer isso, talvez com um switch case + funçoes, ou qualquer outro design que seja melhor, valhe a pena pesquisar um pouco mais sobre isso. 
+Além disso, ver o código nesse estado já me fez pensar em possíveis funções e outras maneiras de organizar o código. Há varios comandos longos que são apenas desenhar algo na tela dado uma posição, talvez dê para fazer uma função pra isso. Há muita repetição de codigo em certas partes, por exemplo quando o jogador consegue a habilidade de destruir paredes, o fluxo do jogo é divergido com um if que verifica o estado do jogador, e dentro desse if há o mesmo codigo que faz a movimentação e gasto de energia do jogador. Com certeza há uma maneira melhor de fazer isso, talvez com um switch case + funçoes, ou qualquer outro design que seja melhor, valhe a pena pesquisar um pouco mais sobre isso.
+
+## Player.h 2/12
+
+O código está macarrônico, muito ilegível e quase que imodificavel. Aqueles blocos gigantes de 'if's na main é de dar vertigem. Em defesa dos monólitos de condicionais, foi bom inicialmente colocar tudo dentro da main para que a gente (a dupla) fizesse logica básica do jogo rapidamente (sem ter que parar para pensar numa maneira eficaz de modularizar o código, que leva algum tempo); implementar jogo dessa forma mais "rústica" nos fez ter uma noção mais precisa de como fazer a lógica do jogo na Raylib.
+
+Dito isso, o código tem que ser melhorado. Hoje criei a função 'desenha_mapa()' e o header 'player.h' com a função 'EhValido()' (provavelmente vou mudar o nome, acho que para 'MovimentoEhValido()'). A 'desenha_mapa()' é uma copia do loop 'for' que havia na 'main' anteriormente para desenhar o mapa na tela. Decidi envolver esse 'for' numa função só para diminuir o codigo na main, já que tal função não modificou em nada a "arquitetura" do nosso código, a lógica do nosso programa. 
+
+Já a função 'EhValido()' é o inicio de uma mudança que alterará a maneira como a movimentação e a atualização dos elementos do jogo ocorrem. O meu plano é:
+
+1. Verificar se um movimento é válido;
+2. se sim, movimentar o jogador para a posição destino;
+3. ao fazer isso, verificar: há uma interação a ser feita nessa célula (cristal, armadilha...);
+4. Realizar as ações necessárias, atualizando, assim, o estado do jogo.
+
+Creio que isso irá facilitar a mutabilidade do código, bem como legibilidade dele. Com o código modularizado dessa forma, adicionar novos efeitos dos itens do jogo, e  modificar o estado global do jogo será muito mais fácil (espero eu). Enfim, essas foram as mudanças de hoje.
 
 
