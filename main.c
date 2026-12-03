@@ -70,6 +70,7 @@ int main(void)
 			printf("posy: %d\n",player.posy);
 			printf("Movimento valido\n");
 			print_matrix(alt, larg, matrix);
+			printf("Habilidade %d",player.habilidade);
 		}
 
 		// Desenhado elementos do mapa (parede, chao, itens, jogador)
@@ -110,7 +111,8 @@ int main(void)
 		//  talvez implementar switch cases
 		// que mudam com base num estado do jogo
 		if(player.habilidade == 1) {
-			Move(&player, matrix);
+
+		(Move(&player, matrix)
 			TiraEnergia(&player);
 		}else if(EhValido(player, matrix)){
 			Move(&player, matrix);

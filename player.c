@@ -1,6 +1,16 @@
 #include "player.h"
 
 // colocar na player.h depois
+int CheckMove(){
+	if(IsKeyPressed(KEY_W)){ return 1;}
+	if(IsKeyPressed(KEY_A)){ return 1;}
+	if(IsKeyPressed(KEY_S)){ return 1;}
+	if(IsKeyPressed(KEY_D)){ return 1;}
+
+
+}
+
+// colocar na player.h depois
 void TiraEnergia(Player *p1){
 	p1->energia -= 1;
 }
