@@ -62,7 +62,7 @@ void Move(Player *player,int alt , int larg){
 	if (!player->posx+1 == larg){
 	if(IsKeyPressed(KEY_D)){ 
 		player->posx = player->posx +1 ; 
-	}}}
+	}}
 }
 
 int EhValido(Player p1, char matrix[][MAPA_MAX]){
