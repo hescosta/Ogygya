@@ -3,7 +3,7 @@
 
 void MovimentoInvalido(Player player, char matrix[][MAPA_MAX], int *delay ,int Key){
 if((
- (matrix[player.posy-1][player.posx]) == '#') || 
+    ((Key == KEY_A)  && (matrix[player.posy-1][player.posx]) == '#') || 
 	((Key == KEY_A)  && (matrix[player.posy][player.posx-1]) == '#') ||
 	((Key == KEY_S)  && (matrix[player.posy+1][player.posx]) == '#') ||
 	((Key == KEY_D)  && (matrix[player.posy][player.posx+1]) == '#') 
