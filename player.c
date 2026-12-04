@@ -51,18 +51,22 @@ void Move(Player *player,int alt , int larg){
 	if(IsKeyPressed(KEY_W)){ 
 		player->posy = player->posy -1 ;
 	}}
+	else player->energia = player->energia+1;
 	if (!(player->posy+1 == alt)){ 
 	if(IsKeyPressed(KEY_S)){ 
 		player->posy = player->posy +1 ; 
 	}}
+	else player->energia = player->energia+1;
 	if (!(player->posx-1 == -1)){
 	if(IsKeyPressed(KEY_A)){ 
 		player->posx = player->posx -1 ; 
 	}} 
+	else player->energia = player->energia+1;
 	if (!(player->posx+1 == larg)){
 	if(IsKeyPressed(KEY_D)){ 
 		player->posx = player->posx +1 ; 
 	}}
+	else player->energia = player->energia+1;
 }
 
 int EhValido(Player p1, char matrix[][MAPA_MAX]){
