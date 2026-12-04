@@ -68,7 +68,7 @@ int EhValido(Player p1, char matrix[][MAPA_MAX]){
 	}else if (IsKeyPressed(KEY_D) && matrix[p1.posy][p1.posx+1] != '#'){
 		return 0;
 	}else{
-		return 0;
+		return 1;
 	}
 }
 
