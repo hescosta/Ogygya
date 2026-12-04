@@ -93,7 +93,6 @@ int main(void)
 				ComeCristal(&player, matrix);
 				RecuperaEnergia(&player, matrix);
 				Armadilha(&player, matrix);
-				Vitoria(&player, matrix);
 				VoltarAoNormal(&player, matrix);
 			}
 		}else if(EhValido(player, matrix)){
@@ -102,7 +101,7 @@ int main(void)
 			ComeCristal(&player, matrix);
 			RecuperaEnergia(&player, matrix);
 			Armadilha(&player, matrix);
-			Vitoria(&player, matrix);
+			
 			EventoEspecial(&player, matrix);
 		}
 	
@@ -113,6 +112,7 @@ int main(void)
 			}
 		 DrawText("Cristais 0/3", 1150, 10, 40, BLACK); 
 		DrawText("Energia 25/25", 1150, 50, 40, BLACK);
+		Vitoria(&player, matrix);
 	if(player.estado ==1){ DrawText("Habilidade Ativa", 480, 20, 60, BLACK);} 	
 		 EndDrawing();
 
