@@ -84,10 +84,10 @@ int main(void)
 		DrawRectangle(player.posx*90, player.posy*90, 90, 90, player.cor);
 	key = 0;
 	if(IsKeyPressed(KEY_W)) {key = 87;}
-	if(IsKeyPressed(KEY_A)){key = 65;}
-	if(IsKeyPressed(KEY_S)){key = 83;}
-	if(IsKeyPressed(KEY_D)){key = 68;}
-	
+	if(IsKeyPressed(KEY_A)) {key = 65;}
+	if(IsKeyPressed(KEY_S)) {key = 83;}
+	if(IsKeyPressed(KEY_D)) {key = 68;}
+	printf("%d", key);
 
 		// Lógica central do jogo
 		// é aqui onde se realiza os movimentos do jogador, interação com o mapa 
