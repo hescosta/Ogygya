@@ -111,12 +111,12 @@ int main(void)
 				CloseWindow(); 
 				return 0;
 			}
-		if(
+		if((
 	 (IsKeyPressed(KEY_W) && (matrix[player.posy-1][player.posx]) == '#') ||
 	 (IsKeyPressed(KEY_A) && (matrix[player.posy][player.posx-1]) == '#') ||
 	 (IsKeyPressed(KEY_S) && (matrix[player.posy+1][player.posx]) == '#') ||
 	 (IsKeyPressed(KEY_D) && (matrix[player.posy][player.posx+1]) == '#')  
-	){
+	) && player.estado ==0){
 				
 	delay = delay + 120;}
 if(delay>0){ DrawText("Movimento invalido" , 480, 50, 40, MAROON);}
