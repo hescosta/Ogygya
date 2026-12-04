@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "player.h"
 
-void MovimentoInvalido(char matrix[][MAP_MAX], int *delay ,int Key){
+void MovimentoInvalido(char matrix[][MAPA_MAX], int *delay ,int Key){
 if((
 	 (IsKeyPressed(Key) && (matrix[player.posy-1][player.posx]) == '#') ||
 	 (IsKeyPressed(Key) && (matrix[player.posy][player.posx-1]) == '#') ||
