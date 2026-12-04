@@ -10,8 +10,8 @@ int main(void)
 {
     // Initialization
     //--------------------------------------------------------------------------------------
-	const int screenWidth = 1920;
-	const int screenHeight = 1080;
+	const int screenWidth = 1440;
+	const int screenHeight = 1720;
 	int larg, alt = 0;
 	char matrix[MAPA_MAX][MAPA_MAX] = {0};
 	FILE *arq;
