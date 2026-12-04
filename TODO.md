@@ -6,7 +6,10 @@ TODO:
 5. Fazer coletaveis e vitoria do jogo FEITO
 6. Modulariação do código FEITO
 
-7. atualizar a README.md, tem bem pouca coisa nela 
+7. atualizar a README.md, tem bem pouca coisa nela
+0. impedir que o jogador saia do mapa
+0. mostrar mensagem ao fazer movimento inválido
+0. no espaço de vitória, dizer quantos critais são necessários para ganhar
 8. deixar a função 'Move()' estritamente com a funcionalidade de movimento, pois ela também apaga os itens que foram pegos. Acho que é melhor que cada interação gerencie seu próprio desenho. 
 9. Decorar o jogo, deixar ele bonito
 10. Deixar o jogo divertido, mudar o mapa, talvez adicionar novas fases...
@@ -18,7 +21,7 @@ O que deve ser feito? Basicamente tudo...
 
 Temos que começar pelo início: o mapa (matriz)
 
-Não precisamos nos preocupar com menu e outros detalhes agora, depois podemos implementa-los. O mais importante é a logica basica do jogo, que se baseia em elementos interagindo num mapa, numa matriz.
+Não precisamos nos preocupar com menu e outros detalhes agora, depois podemos implementa-los. O mais importate é a logica basica do jogo, que se baseia em elementos interagindo num mapa, numa matriz.
 
 #1. Fazer uma mapa no raylib com matrizes
 
