@@ -13,7 +13,7 @@ int main(void)
 	const int screenWidth = 1440;
 	const int screenHeight = 720;
 	int delay = 0;
-	int larg, alt = 0;
+	int larg, alt , turno= 0;
 	int key=0;
 	char matrix[MAPA_MAX][MAPA_MAX] = {0};
 	FILE *arq;
@@ -96,6 +96,7 @@ int main(void)
 				RecuperaEnergia(&player, matrix);
 				Armadilha(&player, matrix);
 				VoltarAoNormal(&player, matrix);
+				turno++;
 			}
 		}else if(EhValido(player, matrix)==1){
 			Move(&player);
@@ -104,6 +105,7 @@ int main(void)
 			RecuperaEnergia(&player, matrix);
 			Armadilha(&player, matrix);
 			EventoEspecial(&player, matrix);
+			turno++;
 		} else { MovimentoInvalido(player,matrix, &delay, key); }
 	
 
