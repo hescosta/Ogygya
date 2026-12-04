@@ -113,7 +113,7 @@ int main(void)
 			}
 		 DrawText("Cristais 0/3", 200, 130, 70, BLACK); 
 		DrawText("Energia 25/25", 200, 130, 70, BLACK);
-	if(player.estado ==1{ DrawText("Habilidade Ativa", 200, 130, 70, BLACK);} 
+	if(player.estado ==1){ DrawText("Habilidade Ativa", 200, 130, 70, BLACK);} 
 		if(matrix[player.posx][player.posy] == 'S' && player.cristais <3){	DrawText("Cristais insuficientes(3 necessarios)", 200, 130, 70, BLACK);
 		
 	
