@@ -47,22 +47,22 @@ void TiraEnergia(Player *p1){
 
 // colocar na player.h depois
 void Move(Player *player,int alt , int larg){
-	if (!(player->posy-1 == -1)){
+	if (!(player->posy-1 == 0)){
 	if(IsKeyPressed(KEY_W)){ 
 		player->posy = player->posy -1 ;
 	}}
 	else player->energia = player->energia+1;
-	if (!(player->posy+1 == alt)){ 
+	if (!(player->posy+1 == alt-1)){ 
 	if(IsKeyPressed(KEY_S)){ 
 		player->posy = player->posy +1 ; 
 	}}
 	else player->energia = player->energia+1;
-	if (!(player->posx-1 == -1)){
+	if (!(player->posx-1 == 0)){
 	if(IsKeyPressed(KEY_A)){ 
 		player->posx = player->posx -1 ; 
 	}} 
 	else player->energia = player->energia+1;
-	if (!(player->posx+1 == larg)){
+	if (!(player->posx+1 == larg-1)){
 	if(IsKeyPressed(KEY_D)){ 
 		player->posx = player->posx +1 ; 
 	}}
