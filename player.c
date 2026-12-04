@@ -92,11 +92,11 @@ void Armadilha(Player *player, char matrix[][MAPA_MAX]){
 
 // adicionar no player.h depois
 void Vitoria(Player *player, char matrix[][MAPA_MAX]){
-	while (matrix[player->posy][player->posx] == 'S' && player->cristais >= 3){
+	if(matrix[player->posy][player->posx] == 'S' && player->cristais >= 3){
 		player->energia += 99999;
 		player->cor = GREEN;
 		DrawText("VITORIA!!!", 500, 300, 100, BLACK);	
-	}while (matrix[player->posy][player->posx] == 'S' && player->cristais< 3 ){
+	}else if (matrix[player->posy][player->posx] == 'S' && player->cristais< 3 ){
 		printf("Cristais insuficientes(3 necessarios");
 		DrawText("Cristais insuficientes(3 necessarios)", 200, 300, 80, BLACK);
 	}
