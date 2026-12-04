@@ -10,6 +10,7 @@ typedef struct {
 	int estado;
 }Player;
 void MovimentoInvalido(matrix[][], int delay, int x);
+
 void PegarPosicao(Player *player, char matrix[][MAPA_MAX], int linhas, int colunas);
 
 int HaInput(void);
