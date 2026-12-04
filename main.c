@@ -119,7 +119,7 @@ int main(void)
 	){
 				
 	delay = delay + 180;}
-if(delay>0){ DrawText("Movimento invalido" , 480, 50, 40, BLACK);}
+if(delay>0){ DrawText("Movimento invalido" , 480, 50, 40, MAROON);}
 						if(delay>0){delay = delay -1;}
 		
 		char cristals[15];
