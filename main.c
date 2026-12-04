@@ -90,7 +90,7 @@ int main(void)
 		// O loop do jogo muda conforme o estado do jogo.
 		if(player.estado == 1) {
 			if(HaInput()){
-				MovimentoInvalido(matrix, &delay, key);
+				MovimentoInvalido(player,matrix, &delay, key);
 				Move(&player);
 				TiraEnergia(&player);
 				ComeCristal(&player, matrix);
@@ -99,7 +99,7 @@ int main(void)
 				VoltarAoNormal(&player, matrix);
 			}
 		}else if(EhValido(player, matrix)==1){
-			MovimentoInvalido(matrix, &delay, key);
+			MovimentoInvalido(player,matrix, &delay, key);
 			Move(&player);
 			TiraEnergia(&player);
 			ComeCristal(&player, matrix);
