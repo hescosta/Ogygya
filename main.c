@@ -97,7 +97,7 @@ int main(void)
 				VoltarAoNormal(&player, matrix);
 			}
 		}else if(EhValido(player, matrix)==1){
-		    Move(&player);
+			Move(&player);
 			TiraEnergia(&player);
 			ComeCristal(&player, matrix);
 			RecuperaEnergia(&player, matrix);
@@ -111,18 +111,6 @@ int main(void)
 				CloseWindow(); 
 				return 0;
 			}
-		if((
-	 (IsKeyPressed(KEY_W) && (matrix[player.posy-1][player.posx]) == '#') ||
-	 (IsKeyPressed(KEY_A) && (matrix[player.posy][player.posx-1]) == '#') ||
-	 (IsKeyPressed(KEY_S) && (matrix[player.posy+1][player.posx]) == '#') ||
-	 (IsKeyPressed(KEY_D) && (matrix[player.posy][player.posx+1]) == '#')  
-	) && player.estado ==0){
-				
-	delay = delay + 120;}
-if(delay>0){ DrawText("Movimento invalido" , 480, 50, 40, MAROON);}
-						if(delay>0){delay = delay -1;}
-		if(delay>120){delay=120;}
-		
 		char cristals[15];
     snprintf(cristals, 15, " Cristais: %d/3", player.cristais);
 			char energials[16]; 
