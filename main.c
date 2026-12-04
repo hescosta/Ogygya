@@ -110,7 +110,8 @@ int main(void)
 				CloseWindow(); 
 				return 0;
 			}
-		 DrawText("Cristais 0/3", 1150, 10, 40, BLACK); 
+		char cristals[] = ("Cristais %d/3", player.cristais)
+		 DrawText (cristais, 1150, 10, 40, BLACK); 
 		DrawText("Energia 25/25", 1150, 50, 40, BLACK);
 		Vitoria(&player, matrix);
 	if(player.estado ==1){ DrawText("Habilidade Ativa", 480, 20, 60, BLACK);} 	
