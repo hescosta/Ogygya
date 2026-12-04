@@ -1,13 +1,18 @@
 #include "player.h"
 
 // colocar na player.h depois
-int CheckMove(){
-	if(IsKeyPressed(KEY_W)){ return 1;}
-	if(IsKeyPressed(KEY_A)){ return 1;}
-	if(IsKeyPressed(KEY_S)){ return 1;}
-	if(IsKeyPressed(KEY_D)){ return 1;}
-
-
+int HaInput(void){
+	if(IsKeyPressed(KEY_W)){ 
+		return KEY_W;
+	}else if(IsKeyPressed(KEY_A)){ 
+		return KEY_A;
+	}else if(IsKeyPressed(KEY_S)){ 
+		return KEY_S;
+	}else if(IsKeyPressed(KEY_D)){ 
+		return KEY_D;
+	}else{
+		return 0;
+	}
 }
 
 // colocar na player.h depois
@@ -54,4 +59,44 @@ int EhValido(Player p1, char matrix[][MAPA_MAX]){
 	}
 }
 
+// funcoes de eventos (coleta de cristal, evento especial, armadilha etc...)
+void ComeCristal(Player *player, char matrix[][MAPA_MAX]){
+	if (matrix[player->posy][player->posx] == 'C'){
+		player->cristais += 1;
+	}
+}
 
+void RecuperaEnergia(Player *player, char matrix[][MAPA_MAX]){
+	if (matrix[player->posy][player->posx] == 'R'){
+		player->energia += 5;
+	}
+}
+
+// adicionar no player.h depois
+void Armadilha(Player *player, char matrix[][MAPA_MAX]){
+	if (matrix[player->posy][player->posx] == 'A'){
+		player->energia -= 5;
+	}
+}
+
+// adicionar no player.h depois
+void Vitoria(Player *player, char matrix[][MAPA_MAX]){
+	if (matrix[player->posy][player->posx] == 'S' && player->cristais >= 3){
+		player->energia += 99999;
+		player->cor = GREEN;
+	}
+}
+
+void EventoEspecial(Player *player, char matrix[][MAPA_MAX]){
+	if (matrix[player->posy][player->posx] == 'E'){
+		player->habilidade = 1;
+		player->cor = BLACK;
+	}
+}
+
+void VoltarAoNormal(Player *player, char matrix[][MAPA_MAX]){
+	if (matrix[player->posy][player->posx] == '#'){
+		player->habilidade = 0;
+		player->cor = PINK;
+	}
+}

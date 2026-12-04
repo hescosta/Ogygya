@@ -63,15 +63,24 @@ int main(void)
         	BeginDrawing();
         	ClearBackground(RAYWHITE);
 
-		//deletar depois
+		if(HaInput()){
+			printf("Input: %d\n",HaInput());
+			printf("Energia: %d\n",player.energia);
+			printf("Cristais: %d\n",player.cristais);
+			printf("habilidades: %d\n",player.habilidade);
+		}
+		//Debugging: deletar depois
 		// Player p2 = {1, 1, 10, 3, MT, 1};
+		/*
 		if(EhValido(player, matrix)){
 			printf("posx: %d\n",player.posx);
 			printf("posy: %d\n",player.posy);
 			printf("Movimento valido\n");
+			printf("Movimento detectado: %d \n", HaInput());
 			print_matrix(alt, larg, matrix);
 			printf("Habilidade %d",player.habilidade);
 		}
+		*/
 
 		// Desenhado elementos do mapa (parede, chao, itens, jogador)
 		desenha_mapa(larg, alt, matrix);
@@ -79,7 +88,8 @@ int main(void)
 		//Executando eventos com base na posicao do jogador (player)
 		//Se a posicao do player for igual a posicao de um iten,
 		//o player interage com esse item
-		
+	
+		/*	
 		if( matrix[player.posy][player.posx] == 'S' && player.cristais >=3){
 			player.energia = player.energia + 999999; 
 			matrix[player.posy][player.posx] = '.'; 
@@ -102,7 +112,8 @@ int main(void)
 		       	matrix[player.posy][player.posx] = '.'; 
 			player.cor = BLACK; player.habilidade = 1;
 		} 
-		
+		*/
+
 		// Evento especial!
 		// Se o player possuir a habilidade 1, ele pode se movimentar
 		// e destruir 1 parede. O comportamento do jogo muda quando 
@@ -111,22 +122,34 @@ int main(void)
 		//  talvez implementar switch cases
 		// que mudam com base num estado do jogo
 		if(player.habilidade == 1) {
-
-		(Move(&player, matrix)
-			TiraEnergia(&player);
+			if(HaInput()){
+				Move(&player, matrix);
+				TiraEnergia(&player);
+				ComeCristal(&player, matrix);
+				RecuperaEnergia(&player, matrix);
+				Armadilha(&player, matrix);
+				Vitoria(&player, matrix);
+				VoltarAoNormal(&player, matrix);
+			}
 		}else if(EhValido(player, matrix)){
 			Move(&player, matrix);
 			TiraEnergia(&player);
+			ComeCristal(&player, matrix);
+			RecuperaEnergia(&player, matrix);
+			Armadilha(&player, matrix);
+			Vitoria(&player, matrix);
+			EventoEspecial(&player, matrix);
 		}
 	
 		DrawRectangle(player.posx*90, player.posy*90, 90, 90, player.cor);
-	
+
+	/*
 		if(matrix[player.posy][player.posx] == '#' && player.habilidade==1){ 
 			matrix[player.posy][player.posx] = '.'; 
 			player.cor = PINK; 
 			player.habilidade=0;
 		}
-		
+	*/	
 			if(player.energia <= 0){
 				CloseWindow(); 
 				return 0;

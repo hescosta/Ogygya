@@ -10,9 +10,22 @@ typedef struct {
 	int habilidade;
 }Player;
 
+int HaInput(void);
+
 void TiraEnergia(Player *p1);
 
 void Move(Player *player, char matrix[][MAPA_MAX]);
 
 int EhValido(Player p1, char matrix[][MAPA_MAX]);
 
+void ComeCristal(Player *player, char matrix[][MAPA_MAX]);
+
+void RecuperaEnergia(Player *player, char matrix[][MAPA_MAX]);
+
+void Armadilha(Player *player, char matrix[][MAPA_MAX]);
+
+void Vitoria(Player *player, char matrix[][MAPA_MAX]);
+
+void EventoEspecial(Player *player, char matrix[][MAPA_MAX]);
+
+void VoltarAoNormal(Player *player, char matrix[][MAPA_MAX]);
