@@ -48,28 +48,28 @@ void TiraEnergia(Player *p1){
 // colocar na player.h depois
 void Move(Player *player,int alt , int larg){
 	int delay =0;
-	while(delay>0){
+	while(delay>0){DrawText("Movimento invalido" , 480, 50, 40, MAROON);}
 	
 	if (!(player->posy-1 == 0)){
 	if(IsKeyPressed(KEY_W)){ 
 		player->posy = player->posy -1 ;
 	}}
-	else player->energia = player->energia+1;
+	else{ player->energia = player->energia+1; delay =delay +120;}
 	if (!(player->posy+1 == alt)){ 
 	if(IsKeyPressed(KEY_S)){ 
 		player->posy = player->posy +1 ; 
 	}}
-	else player->energia = player->energia+1;
+	else {player->energia = player->energia+1; delay =delay +120;}
 	if (!(player->posx-1 == -1)){
 	if(IsKeyPressed(KEY_A)){ 
 		player->posx = player->posx -1 ; 
 	}} 
-	else player->energia = player->energia+1;
+	else {player->energia = player->energia+1; delay =delay +120;}
 	if (!(player->posx+1 == larg)){
 	if(IsKeyPressed(KEY_D)){ 
 		player->posx = player->posx +1 ; 
 	}}
-	else player->energia = player->energia+1;
+	else {player->energia = player->energia+1; delay =delay +120;}
 }
 
 int EhValido(Player p1, char matrix[][MAPA_MAX]){
