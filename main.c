@@ -104,9 +104,8 @@ int main(void)
 			ComeCristal(&player, matrix);
 			RecuperaEnergia(&player, matrix);
 			Armadilha(&player, matrix);
-			
 			EventoEspecial(&player, matrix);
-		} else {MovimentoInvalido(player,matrix, &delay, key);}
+		} else { MovimentoInvalido(player,matrix, &delay, key); }
 	
 
 			if(player.energia <= 0){
