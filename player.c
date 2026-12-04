@@ -46,7 +46,13 @@ void TiraEnergia(Player *p1){
 }
 
 // colocar na player.h depois
-void Move(Player *player){
+void Move(Player *player,int alt , int larg){
+	
+	if (!player->posy-1 == 0) ||
+	if (!player->posy+1 == alt) ||
+	if (!player->posx-1 == 0)  ||
+	if (!player->posx+1 == larg)
+	{
 	if(IsKeyPressed(KEY_W)){ 
 		player->posy = player->posy -1 ;
 	}
@@ -58,7 +64,7 @@ void Move(Player *player){
 	} 
 	if(IsKeyPressed(KEY_D)){ 
 		player->posx = player->posx +1 ; 
-	}
+	}}
 }
 
 int EhValido(Player p1, char matrix[][MAPA_MAX]){
