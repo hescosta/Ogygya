@@ -97,7 +97,7 @@ void Vitoria(Player *player, char matrix[][MAPA_MAX]){
 		player->cor = GREEN;
 		DrawText("VITORIA!!!", 500, 300, 100, BLACK);	
 	}else if (matrix[player->posy][player->posx] == 'S' && player->cristais< 3 ){
-		DrawText("Cristais insuficientes(3 necessarios)", 100, 300, 60, BLACK);
+		DrawText("Cristais insuficientes(3 necessarios)", 140, 400, 70, BLACK);
 	}
 }
 
