@@ -111,9 +111,9 @@ int main(void)
 				CloseWindow(); 
 				return 0;
 			}
-		 DrawText("Cristais 0/3", 1150, 20, 40, BLACK); 
-		DrawText("Energia 25/25", 1150, 40, 40, BLACK);
-	if(player.estado ==1){ DrawText("Habilidade Ativa", 450, 20, 60, BLACK);} 
+		 DrawText("Cristais 0/3", 1150, 10, 40, BLACK); 
+		DrawText("Energia 25/25", 1150, 50, 40, BLACK);
+	if(player.estado ==1){ DrawText("Habilidade Ativa", 480, 20, 60, BLACK);} 
 		if(matrix[player.posx][player.posy] == 'S' && player.cristais < 3){	DrawText("Cristais insuficientes(3 necessarios)", 500, 300, 100, BLACK);}
 		if(matrix[player.posx][player.posy] == 'S' && player.cristais == 3){	DrawText("VITORIA!!!", 500, 300, 100, BLACK);}
 		
