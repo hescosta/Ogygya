@@ -93,7 +93,7 @@ void Armadilha(Player *player, char matrix[][MAPA_MAX]){
 // adicionar no player.h depois
 void Vitoria(Player *player, char matrix[][MAPA_MAX]){
 	if(matrix[player->posy][player->posx] == 'S' && player->cristais >= 3){
-		player->energia += 99999;
+		player->energia = 9999;
 		player->cor = GREEN;
 		DrawText("Vitoria!", 530, 270, 100, GOLD);	
 		DrawText("Jogar Novamente", 395, 420, 80, BLACK);	
