@@ -7,12 +7,12 @@ TODO:
 6. Modulariação do código FEITO
 
 7. atualizar a README.md, tem bem pouca coisa nela
-0. impedir que o jogador saia do mapa
-0. mostrar mensagem ao fazer movimento inválido
-0. no espaço de vitória, dizer quantos critais são necessários para ganhar
-8. deixar a função 'Move()' estritamente com a funcionalidade de movimento, pois ela também apaga os itens que foram pegos. Acho que é melhor que cada interação gerencie seu próprio desenho. 
-9. Decorar o jogo, deixar ele bonito
-10. Deixar o jogo divertido, mudar o mapa, talvez adicionar novas fases...
+8. impedir que o jogador saia do mapa
+9. mostrar mensagem ao fazer movimento inválido
+10. no espaço de vitória, dizer quantos critais são necessários para ganhar FEITO
+11. deixar a função 'Move()' estritamente com a funcionalidade de movimento, pois ela também apaga os itens que foram pegos. Acho que é melhor que cada interação gerencie seu próprio desenho. FEITO
+12. Decorar o jogo, deixar ele bonito
+13. Deixar o jogo divertido, mudar o mapa, talvez adicionar novas fases...
 
 
 -----
