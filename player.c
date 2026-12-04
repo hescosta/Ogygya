@@ -12,6 +12,7 @@ if((
 if(*delay>0){ DrawText("Movimento invalido" , 480, 50, 40, MAROON);}
 						if(*delay>0){*delay = *delay -1;}
 		if(*delay>120){*delay=120;}
+return 0;
 }
 
 void PegarPosicao(Player *player, char matrix[][MAPA_MAX], int linhas, int colunas){
