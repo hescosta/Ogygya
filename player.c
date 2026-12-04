@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include "player.h"
 
 void PegarPosicao(Player *player, char matrix[][MAPA_MAX], int linhas, int colunas){
@@ -32,21 +33,17 @@ void TiraEnergia(Player *p1){
 }
 
 // colocar na player.h depois
-void Move(Player *player, char matrix[][MAPA_MAX]){
+void Move(Player *player){
 	if(IsKeyPressed(KEY_W)){ 
-		matrix[player->posy][player->posx] = '.';
 		player->posy = player->posy -1 ;
 	}
 	if(IsKeyPressed(KEY_S)){ 
-		matrix[player->posy][player->posx] = '.' ;	
 		player->posy = player->posy +1 ; 
 	}
 	if(IsKeyPressed(KEY_A)){ 
-		matrix[player->posy][player->posx] = '.' ;	
 		player->posx = player->posx -1 ; 
 	} 
 	if(IsKeyPressed(KEY_D)){ 
-		matrix[player->posy][player->posx] = '.' ;	
 		player->posx = player->posx +1 ; 
 	}
 }
@@ -74,12 +71,14 @@ int EhValido(Player p1, char matrix[][MAPA_MAX]){
 void ComeCristal(Player *player, char matrix[][MAPA_MAX]){
 	if (matrix[player->posy][player->posx] == 'C'){
 		player->cristais += 1;
+		matrix[player->posy][player->posx] = '.' ;	
 	}
 }
 
 void RecuperaEnergia(Player *player, char matrix[][MAPA_MAX]){
 	if (matrix[player->posy][player->posx] == 'R'){
 		player->energia += 5;
+		matrix[player->posy][player->posx] = '.' ;	
 	}
 }
 
@@ -87,6 +86,7 @@ void RecuperaEnergia(Player *player, char matrix[][MAPA_MAX]){
 void Armadilha(Player *player, char matrix[][MAPA_MAX]){
 	if (matrix[player->posy][player->posx] == 'A'){
 		player->energia -= 5;
+		matrix[player->posy][player->posx] = '.' ;	
 	}
 }
 
@@ -95,6 +95,11 @@ void Vitoria(Player *player, char matrix[][MAPA_MAX]){
 	if (matrix[player->posy][player->posx] == 'S' && player->cristais >= 3){
 		player->energia += 99999;
 		player->cor = GREEN;
+		matrix[player->posy][player->posx] = '.' ;
+		//DrawText("VITORIA!!!", 500, 300, 100, BLACK);	
+	}else if (matrix[player->posy][player->posx] == 'S'){
+		printf("Cristais insuficientes(3 necessarios");
+		//DrawText("Cristais insuficientes(3 necessarios)", 500, 300, 100, BLACK);
 	}
 }
 
@@ -102,11 +107,13 @@ void EventoEspecial(Player *player, char matrix[][MAPA_MAX]){
 	if (matrix[player->posy][player->posx] == 'E'){
 		player->estado = 1;
 		player->cor = BLACK;
+		matrix[player->posy][player->posx] = '.' ;	
 	}
 }
 
 void VoltarAoNormal(Player *player, char matrix[][MAPA_MAX]){
 	if (matrix[player->posy][player->posx] == '#'){
+		matrix[player->posy][player->posx] = '.' ;	
 		player->estado = 0;
 		player->cor = PINK;
 	}

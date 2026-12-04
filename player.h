@@ -16,7 +16,7 @@ int HaInput(void);
 
 void TiraEnergia(Player *p1);
 
-void Move(Player *player, char matrix[][MAPA_MAX]);
+void Move(Player *player);
 
 int EhValido(Player p1, char matrix[][MAPA_MAX]);
 
