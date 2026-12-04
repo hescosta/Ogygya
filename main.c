@@ -17,12 +17,12 @@ int main(void)
 	FILE *arq;
 
 	Player player = {
-		0, 	//posição x
-		0, 	//posição y
-		25,	//energia
-		0, 	//cristais
-		PINK, 	//cor
-		0	//habilidade	
+		0, 	//posição x (horizontal, colunas)
+		0, 	//posição y (vertical, linhas)
+		25,	//quantidade de energia do jogador
+		0, 	//quantidade de cristais do jogador 
+		PINK, 	//cor do jogador
+		0	//estado do jogador	
 	};
 
 
@@ -74,7 +74,7 @@ int main(void)
 			printf("Input: %d\n",HaInput());
 			printf("Energia: %d\n",player.energia);
 			printf("Cristais: %d\n",player.cristais);
-			printf("habilidades: %d\n",player.habilidade);
+			printf("Estado: %d\n",player.estado);
 		}
 
 		// Desenhado elementos do mapa (parede, chao, itens, jogador)
@@ -86,7 +86,7 @@ int main(void)
 		// é aqui onde se realiza os movimentos do jogador, interação com o mapa 
 		// e outras ações.
 		// O loop do jogo muda conforme o estado do jogo.
-		if(player.habilidade == 1) {
+		if(player.estado == 1) {
 			if(HaInput()){
 				Move(&player, matrix);
 				TiraEnergia(&player);

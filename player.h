@@ -7,7 +7,7 @@ typedef struct {
 	int energia;
 	int cristais;
 	Color cor;
-	int habilidade;
+	int estado;
 }Player;
 
 void PegarPosicao(Player *player, char matrix[][MAPA_MAX], int linhas, int colunas);

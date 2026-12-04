@@ -100,14 +100,14 @@ void Vitoria(Player *player, char matrix[][MAPA_MAX]){
 
 void EventoEspecial(Player *player, char matrix[][MAPA_MAX]){
 	if (matrix[player->posy][player->posx] == 'E'){
-		player->habilidade = 1;
+		player->estado = 1;
 		player->cor = BLACK;
 	}
 }
 
 void VoltarAoNormal(Player *player, char matrix[][MAPA_MAX]){
 	if (matrix[player->posy][player->posx] == '#'){
-		player->habilidade = 0;
+		player->estado = 0;
 		player->cor = PINK;
 	}
 }
