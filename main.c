@@ -78,7 +78,7 @@ int main(void)
 			printf("Cristais: %d\n",player.cristais);
 			printf("Estado: %d\n",player.estado);
 			printf("Input: %d\n",input);
-			prinf(" Turno: %d\n", turno);
+			printf(" Turno: %d\n", turno);
 		}
 
 		// Desenhado elementos do mapa (parede, chao, itens, jogador)
@@ -111,7 +111,7 @@ int main(void)
 			turno++;
 			input++;
 		} else { MovimentoInvalido(player,matrix, &delay, key); 
-				if(MovimentoInvalido(player,matrix, &delay, key){ input++; }}
+				if(MovimentoInvalido(player,matrix, &delay, key)){ input++; }}
 	
 
 			if(player.energia <= 0){
