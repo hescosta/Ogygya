@@ -96,7 +96,7 @@ int main(void)
 				Armadilha(&player, matrix);
 				VoltarAoNormal(&player, matrix);
 			}
-		}else if(EhValido(player, matrix)){
+		}else if(EhValido(player, matrix)==0){
 			Move(&player);
 			TiraEnergia(&player);
 			ComeCristal(&player, matrix);
@@ -111,7 +111,7 @@ int main(void)
 				CloseWindow(); 
 				return 0;
 			}
-		if(EhValido(player, matrix)==0){delay = delay + 180;}
+		if(EhValido(player, matrix)==1){delay = delay + 180;}
 				if(delay>0){delay = delay -1;}
 if(delay>0){ DrawText("Movimento invalido" , 480, 50, 40, BLACK);}
 		
