@@ -114,8 +114,8 @@ int main(void)
     snprintf(cristals, 15, " Cristais: %d/3", player.cristais);
 			char energials[15]; 
     snprintf(energials, 15, " Energia: %d/25", player.energia);
-		 DrawText (cristals, 1150, 10, 40, BLACK); 
-		DrawText(energials , 1150, 50, 40, BLACK);
+		 DrawText (cristals, 1100, 10, 40, BLACK); 
+		DrawText(energials , 1100, 50, 40, BLACK);
 		Vitoria(&player, matrix);
 	if(player.estado ==1){ DrawText("Habilidade Ativa", 480, 20, 60, BLACK);} 	
 		 EndDrawing();
