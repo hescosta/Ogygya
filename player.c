@@ -47,8 +47,6 @@ void TiraEnergia(Player *p1){
 
 // colocar na player.h depois
 void Move(Player *player,int alt , int larg){
-	while(delay>0){DrawText("Movimento invalido" , 480, 50, 40, MAROON);}
-	
 	if (!(player->posy-1 == 0)){
 	if(IsKeyPressed(KEY_W)){ 
 		player->posy = player->posy -1 ;
