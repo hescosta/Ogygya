@@ -83,10 +83,7 @@ int main(void)
 		desenha_mapa(larg, alt, matrix);
 		DrawRectangle(player.posx*90, player.posy*90, 90, 90, player.cor);
 	key = 0;
-		if(IsKeyPressed(KEY_W)) {key = KEY_W;}
-	if(IsKeyPressed(KEY_A)) {key = KEY_A;}
-	if(IsKeyPressed(KEY_S)) {key = KEY_S;}
-	if(IsKeyPressed(KEY_D)) {key = KEY_D;}
+		key = GetKeyPressed();
 	printf("%d", key);
 
 		// Lógica central do jogo
