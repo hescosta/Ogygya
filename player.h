@@ -9,7 +9,7 @@ typedef struct {
 	Color cor;
 	int estado;
 }Player;
-void MovimentoInvalido( char matrix[][MAPA_MAX], int *delay, int x);
+void MovimentoInvalido(Player player, char matrix[][MAPA_MAX], int *delay, int x);
 
 void PegarPosicao(Player *player, char matrix[][MAPA_MAX], int linhas, int colunas);
 
