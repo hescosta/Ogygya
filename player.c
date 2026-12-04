@@ -1,6 +1,20 @@
 #include <stdio.h>
 #include "player.h"
 
+void MovimentoInvalido(matrix[][], int *delay ,int Key){
+if((
+	 (IsKeyPressed(Key) && (matrix[player.posy-1][player.posx]) == '#') ||
+	 (IsKeyPressed(Key) && (matrix[player.posy][player.posx-1]) == '#') ||
+	 (IsKeyPressed(Key) && (matrix[player.posy+1][player.posx]) == '#') ||
+	 (IsKeyPressed(Key) && (matrix[player.posy][player.posx+1]) == '#')  
+	) && player.estado ==0){
+				
+	*delay = *delay + 120;}
+if(*delay>0){ DrawText("Movimento invalido" , 480, 50, 40, MAROON);}
+						if(*delay>0){*delay = *delay -1;}
+		if(*delay>120){*delay=120;}
+}
+
 void PegarPosicao(Player *player, char matrix[][MAPA_MAX], int linhas, int colunas){
 	for(int i=0; i<linhas; i++){
 		for(int j=0; j<colunas; j++){
