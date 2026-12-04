@@ -83,7 +83,6 @@ int main(void)
 		desenha_mapa(larg, alt, matrix);
 		DrawRectangle(player.posx*90, player.posy*90, 90, 90, player.cor);
 		key = GetKeyPressed();
-	printf("%d", key);
 
 		// Lógica central do jogo
 		// é aqui onde se realiza os movimentos do jogador, interação com o mapa 
