@@ -112,8 +112,8 @@ int main(void)
 				return 0;
 			}
 		if(EhValido(player, matrix)==1){delay = delay + 180;}
-				if(delay>0){delay = delay -1;}
 if(delay>0){ DrawText("Movimento invalido" , 480, 50, 40, BLACK);}
+						if(delay>0){delay = delay -1;}
 		
 		char cristals[15];
     snprintf(cristals, 15, " Cristais: %d/3", player.cristais);
