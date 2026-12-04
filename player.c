@@ -8,10 +8,11 @@ if((
 	((Key == KEY_S)  && (matrix[player.posy+1][player.posx]) == '#') ||
 	((Key == KEY_D)  && (matrix[player.posy][player.posx+1]) == '#') 
 	) && player.estado == 0){
-	*delay = *delay + 120;printf("OI");}
+	*delay = *delay + 120;}
 if(*delay>0){ DrawText("Movimento invalido" , 480, 50, 40, MAROON);}
 						if(*delay>0){*delay = *delay -1;}
 		if(*delay>120){*delay=120;}
+printf("OI");
 }
 
 void PegarPosicao(Player *player, char matrix[][MAPA_MAX], int linhas, int colunas){
