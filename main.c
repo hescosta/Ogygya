@@ -96,7 +96,7 @@ int main(void)
 				Armadilha(&player, matrix);
 				VoltarAoNormal(&player, matrix);
 			}
-		}else if(EhValido(player, matrix)==0){
+		}else if(EhValido(player, matrix)==1){
 		    Move(&player);
 			TiraEnergia(&player);
 			ComeCristal(&player, matrix);
