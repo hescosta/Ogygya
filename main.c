@@ -118,10 +118,10 @@ int main(void)
 	 (IsKeyPressed(KEY_D) && (matrix[player.posy][player.posx+1]) == '#')  
 	){
 				
-	delay = delay + 180;}
+	delay = delay + 120;}
 if(delay>0){ DrawText("Movimento invalido" , 480, 50, 40, MAROON);}
 						if(delay>0){delay = delay -1;}
-		if(delay>180){delay=180;}
+		if(delay>120){delay=120;}
 		
 		char cristals[15];
     snprintf(cristals, 15, " Cristais: %d/3", player.cristais);
