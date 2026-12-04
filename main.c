@@ -13,7 +13,7 @@ int main(void)
 	const int screenWidth = 1440;
 	const int screenHeight = 720;
 	int delay = 0;
-	int larg, alt , turno= 0;
+	int larg, alt , turno , input = 0;
 	int key=0;
 	char matrix[MAPA_MAX][MAPA_MAX] = {0};
 	FILE *arq;
@@ -77,6 +77,8 @@ int main(void)
 			printf("Energia: %d\n",player.energia);
 			printf("Cristais: %d\n",player.cristais);
 			printf("Estado: %d\n",player.estado);
+			printf("Input: %d\n",input);
+			prinf(" Turno: %d\n", turno);
 		}
 
 		// Desenhado elementos do mapa (parede, chao, itens, jogador)
@@ -97,6 +99,7 @@ int main(void)
 				Armadilha(&player, matrix);
 				VoltarAoNormal(&player, matrix);
 				turno++;
+				input++;
 			}
 		}else if(EhValido(player, matrix)==1){
 			Move(&player, alt, larg);
@@ -106,7 +109,9 @@ int main(void)
 			Armadilha(&player, matrix);
 			EventoEspecial(&player, matrix);
 			turno++;
-		} else { MovimentoInvalido(player,matrix, &delay, key); }
+			input++;
+		} else { MovimentoInvalido(player,matrix, &delay, key); 
+				if(MovimentoInvalido(player,matrix, &delay, key){ input++; }}
 	
 
 			if(player.energia <= 0){
