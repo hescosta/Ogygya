@@ -110,9 +110,9 @@ int main(void)
 				CloseWindow(); 
 				return 0;
 			}
-		char cristals[15] 
+		char cristals[15];
     snprintf(cristals, 15, " Cristais: %d/3", player.cristais);
-			char energials[15] 
+			char energials[15]; 
     snprintf(energials, 15, " Energia: %d/25", player.energia);
 		 DrawText (cristals, 1150, 10, 40, BLACK); 
 		DrawText(energials , 1150, 50, 40, BLACK);
