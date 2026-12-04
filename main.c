@@ -82,7 +82,6 @@ int main(void)
 		// Desenhado elementos do mapa (parede, chao, itens, jogador)
 		desenha_mapa(larg, alt, matrix);
 		DrawRectangle(player.posx*90, player.posy*90, 90, 90, player.cor);
-	key = 0;
 		key = GetKeyPressed();
 	printf("%d", key);
 
