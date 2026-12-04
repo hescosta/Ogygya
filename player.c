@@ -8,10 +8,10 @@ if((
 	((Key == KEY_S)  && (matrix[player.posy+1][player.posx]) == '#') ||
 	((Key == KEY_D)  && (matrix[player.posy][player.posx+1]) == '#')) 
 	 && (player.estado == 0) ||
-	((!(player->posy-1 == 0)) ||
-	(!(player->posy+1 == alt)) ||
-	 (!(player->posx-1 == -1)) ||
-	(!(player->posx+1 == larg)))
+	((!(player.posy-1 == 0)) ||
+	(!(player.posy+1 == 8)) ||
+	 (!(player.posx-1 == 0)) ||
+	(!(player.posx+1 == 16)))
 { 
 	*delay = *delay + 120; return 1;}
 if(*delay>0){ DrawText("Movimento invalido" , 480, 50, 40, MAROON);}
@@ -63,7 +63,7 @@ void Move(Player *player,int alt , int larg){
 		player->posy = player->posy +1 ; 
 	}}
 	else player->energia = player->energia+1; 
-	if (!(player->posx-1 == -1)){
+	if (!(player->posx-1 == 0)){
 	if(IsKeyPressed(KEY_A)){ 
 		player->posx = player->posx -1 ; 
 	}} 
