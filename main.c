@@ -125,7 +125,7 @@ if(delay>0){ DrawText("Movimento invalido" , 480, 50, 40, MAROON);}
 		
 		char cristals[15];
     snprintf(cristals, 15, " Cristais: %d/3", player.cristais);
-			char energials[15]; 
+			char energials[16]; 
     snprintf(energials, 15, " Energia: %d/25", player.energia);
 		 DrawText (cristals, 1100, 10, 40, BLACK); 
 		DrawText(energials , 1100, 50, 40, BLACK);
