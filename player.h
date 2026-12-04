@@ -10,6 +10,8 @@ typedef struct {
 	int habilidade;
 }Player;
 
+void PegarPosicao(Player *player, char matrix[][MAPA_MAX], int linhas, int colunas);
+
 int HaInput(void);
 
 void TiraEnergia(Player *p1);

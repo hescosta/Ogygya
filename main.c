@@ -12,17 +12,20 @@ int main(void)
     //--------------------------------------------------------------------------------------
 	const int screenWidth = 1440;
 	const int screenHeight = 720;
-
-	Player player;
-	player.energia = 25;
-	player.posx = 1;
-	player.posy =5;
-	player.cristais =0;
-	player.cor = PINK;
-	player.habilidade = 0;
 	int larg, alt = 0;
 	char matrix[MAPA_MAX][MAPA_MAX] = {0};
 	FILE *arq;
+
+	Player player = {
+		0, 	//posição x
+		0, 	//posição y
+		25,	//energia
+		0, 	//cristais
+		PINK, 	//cor
+		0	//habilidade	
+	};
+
+
 	InitWindow(screenWidth, screenHeight, "raylib [core] example - basic window");
     
 	//abrindo arquivo do mapa
@@ -35,7 +38,7 @@ int main(void)
 	//lendo valores do arquivo
 	fscanf(arq, "%d ",&alt);
 	fscanf(arq, "%d ",&larg);
-   
+
 	//tirar dps
 	printf("Altura: %d\n",alt);
 	printf("Largura: %d\n",larg);
@@ -45,8 +48,11 @@ int main(void)
 			matrix[i][j] = getc(arq);
 		}
 	}
-
+	
 	print_matrix(alt, larg, matrix);
+
+	//pegando posição do jogador
+	PegarPosicao(&player, matrix, alt, larg);
 
 	SetTargetFPS(60);               // Set our game to run at 60 frames-per-second
 	//--------------------------------------------------------------------------------------
@@ -63,64 +69,23 @@ int main(void)
         	BeginDrawing();
         	ClearBackground(RAYWHITE);
 
+		//Debugging: deletar depois
 		if(HaInput()){
 			printf("Input: %d\n",HaInput());
 			printf("Energia: %d\n",player.energia);
 			printf("Cristais: %d\n",player.cristais);
 			printf("habilidades: %d\n",player.habilidade);
 		}
-		//Debugging: deletar depois
-		// Player p2 = {1, 1, 10, 3, MT, 1};
-		/*
-		if(EhValido(player, matrix)){
-			printf("posx: %d\n",player.posx);
-			printf("posy: %d\n",player.posy);
-			printf("Movimento valido\n");
-			printf("Movimento detectado: %d \n", HaInput());
-			print_matrix(alt, larg, matrix);
-			printf("Habilidade %d",player.habilidade);
-		}
-		*/
 
 		// Desenhado elementos do mapa (parede, chao, itens, jogador)
 		desenha_mapa(larg, alt, matrix);
+		DrawRectangle(player.posx*90, player.posy*90, 90, 90, player.cor);
 
-		//Executando eventos com base na posicao do jogador (player)
-		//Se a posicao do player for igual a posicao de um iten,
-		//o player interage com esse item
-	
-		/*	
-		if( matrix[player.posy][player.posx] == 'S' && player.cristais >=3){
-			player.energia = player.energia + 999999; 
-			matrix[player.posy][player.posx] = '.'; 
-			player.cor = GREEN; 
-		}
-		if( matrix[player.posy][player.posx] == 'C'){
-			player.cristais = player.cristais +1; 
-			matrix[player.posy][player.posx] = '.';
-		}
-		if( matrix[player.posy][player.posx] == 'R'){
-			player.energia = player.energia +5; 
-			matrix[player.posy][player.posx] = '.';
-		}
-		if( matrix[player.posy][player.posx] == 'A'){
-			player.energia = player.energia -5; 
-			matrix[player.posy][player.posx] = '.';
-		}
-	
-		if( matrix[player.posy][player.posx] == 'E'){
-		       	matrix[player.posy][player.posx] = '.'; 
-			player.cor = BLACK; player.habilidade = 1;
-		} 
-		*/
 
-		// Evento especial!
-		// Se o player possuir a habilidade 1, ele pode se movimentar
-		// e destruir 1 parede. O comportamento do jogo muda quando 
-		// o player possui essa habilidade
-		//
-		//  talvez implementar switch cases
-		// que mudam com base num estado do jogo
+		// Lógica central do jogo
+		// é aqui onde se realiza os movimentos do jogador, interação com o mapa 
+		// e outras ações.
+		// O loop do jogo muda conforme o estado do jogo.
 		if(player.habilidade == 1) {
 			if(HaInput()){
 				Move(&player, matrix);
@@ -141,15 +106,7 @@ int main(void)
 			EventoEspecial(&player, matrix);
 		}
 	
-		DrawRectangle(player.posx*90, player.posy*90, 90, 90, player.cor);
 
-	/*
-		if(matrix[player.posy][player.posx] == '#' && player.habilidade==1){ 
-			matrix[player.posy][player.posx] = '.'; 
-			player.cor = PINK; 
-			player.habilidade=0;
-		}
-	*/	
 			if(player.energia <= 0){
 				CloseWindow(); 
 				return 0;

@@ -1,5 +1,16 @@
 #include "player.h"
 
+void PegarPosicao(Player *player, char matrix[][MAPA_MAX], int linhas, int colunas){
+	for(int i=0; i<linhas; i++){
+		for(int j=0; j<colunas; j++){
+			if (matrix[i][j] == 'P'){
+				player->posx = j;
+				player->posy = i;
+			}
+		}
+	}
+}
+
 // colocar na player.h depois
 int HaInput(void){
 	if(IsKeyPressed(KEY_W)){ 
