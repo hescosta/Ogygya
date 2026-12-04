@@ -14,6 +14,7 @@ int main(void)
 	const int screenHeight = 720;
 	int delay = 0;
 	int larg, alt = 0;
+	int key=0;
 	char matrix[MAPA_MAX][MAPA_MAX] = {0};
 	FILE *arq;
 
@@ -81,7 +82,7 @@ int main(void)
 		// Desenhado elementos do mapa (parede, chao, itens, jogador)
 		desenha_mapa(larg, alt, matrix);
 		DrawRectangle(player.posx*90, player.posy*90, 90, 90, player.cor);
-
+		key = GetKeyPressed();
 
 		// Lógica central do jogo
 		// é aqui onde se realiza os movimentos do jogador, interação com o mapa 
@@ -89,6 +90,7 @@ int main(void)
 		// O loop do jogo muda conforme o estado do jogo.
 		if(player.estado == 1) {
 			if(HaInput()){
+				MovimentoInvalido(matrix, &delay, key);
 				Move(&player);
 				TiraEnergia(&player);
 				ComeCristal(&player, matrix);
@@ -97,6 +99,7 @@ int main(void)
 				VoltarAoNormal(&player, matrix);
 			}
 		}else if(EhValido(player, matrix)==1){
+			MovimentoInvalido(matrix, &delay, key);
 			Move(&player);
 			TiraEnergia(&player);
 			ComeCristal(&player, matrix);
