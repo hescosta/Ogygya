@@ -7,7 +7,7 @@ TODO:
 6. Modulariação do código FEITO
 
 7. atualizar a README.md, tem bem pouca coisa nela
-8. impedir que o jogador saia do mapa
+8. impedir que o jogador saia do mapa FEITO
 9. mostrar mensagem ao fazer movimento inválido FEITO
 10. no espaço de vitória, dizer quantos critais são necessários para ganhar FEITO
 11. deixar a função 'Move()' estritamente com a funcionalidade de movimento, pois ela também apaga os itens que foram pegos. Acho que é melhor que cada interação gerencie seu próprio desenho. FEITO
