@@ -120,7 +120,7 @@ int main(void)
 		dif2 = dif1 - dif2;
 		if(dif2==1){delay = delay +120;} 
 			if(player.energia <= 0){
-				DrawText("Derrota", 500, 300, 120, RED)
+				DrawText("Derrota", 500, 300, 120, RED);
 					if(1==1){
 				WaitTime(5);
 				CloseWindow(); 
