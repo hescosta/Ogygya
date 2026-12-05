@@ -40,7 +40,7 @@ void TiraEnergia(Player *p1){
 
 // colocar na player.h depois
 int Move(Player *player,int alt , int larg){
-	if (!(player->posy-1 == 0)){
+	if (!(player->posy-1 == -1)){
 	if(IsKeyPressed(KEY_W)){ 
 		player->posy = player->posy -1 ; return 1;
 	}}
