@@ -11,7 +11,7 @@ if((
 	((!(player.posy-1 == 0)) ||
 	(!(player.posy+1 == 8)) ||
 	 (!(player.posx-1 == 0)) ||
-	(!(player.posx+1 == 16)))
+	(!(player.posx+1 == 16))))
 { 
 	*delay = *delay + 120; return 1;}
 if(*delay>0){ DrawText("Movimento invalido" , 480, 50, 40, MAROON);}
