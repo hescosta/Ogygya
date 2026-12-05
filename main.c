@@ -119,6 +119,7 @@ int main(void)
 		dif2 = dif1;
 		dif1 = input - turno;
 		dif2 = dif1 - dif2;
+		dif3 = 0;
 		if(dif2==1){dif3++;}
 		
 		
