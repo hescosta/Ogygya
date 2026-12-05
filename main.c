@@ -115,7 +115,7 @@ int main(void)
 		}else{ 
 
 	MovimentoInvalido(player,matrix, &delay, key);} 
-		dif2 = dif1
+		dif2 = dif1;
 		dif1 = input - turno;
 		dif2 = dif1 - dif2;
 		
