@@ -112,10 +112,10 @@ int main(void)
 			RecuperaEnergia(&player, matrix);
 			Armadilha(&player, matrix);
 			EventoEspecial(&player, matrix);
-		} 
-dif2 = input - turno;
-	 {MovimentoInvalido(player,matrix, &delay, key);} 
-				
+		}else{ 
+
+	MovimentoInvalido(player,matrix, &delay, key);} 
+				dif2 = input - turno;
 	
 
 			if(player.energia <= 0){
