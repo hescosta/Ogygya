@@ -85,7 +85,6 @@ int main(void)
 			dif2 = dif1;
 		dif1 = input - turno;
 		dif2 = dif1 - dif2;
-		if(dif2==1){dif3++;}
 			input++;
 			printf("dif1: %d dif2: %d \n", dif1 , dif2);
 		}
