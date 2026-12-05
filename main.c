@@ -119,12 +119,12 @@ int main(void)
 		dif1 = input - turno;
 		dif2 = dif1 - dif2;
 		if(dif2==1){delay = delay +120;} 
-			while(player.energia <= 0){
-					DrawText("Derrota", 500, 300, 120, RED);
+			if(player.energia <= 0){
+				if(DrawText("Derrota", 500, 300, 120, RED)){
 				WaitTime(5);
 				CloseWindow(); 
 				return 0;
-			}
+			}}
 		char cristals[15];
     snprintf(cristals, 15, " Cristais: %d/3", player.cristais);
 			char energials[16]; 
