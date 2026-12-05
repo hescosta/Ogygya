@@ -118,7 +118,7 @@ int main(void)
 		}else{ 
 
 	MovimentoInvalido(player,matrix, &delay, key);} 
-		if(dif2==1){MovimentoInvalido(player,matrix, &delay, key);} 
+		if(dif2==1){delay = delay +120;} 
 			if(player.energia <= 0){
 				CloseWindow(); 
 				return 0;
