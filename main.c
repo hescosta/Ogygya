@@ -79,6 +79,7 @@ int main(void)
 			printf("Estado: %d\n",player.estado);
 			printf("Input: %d\n",input);
 			printf(" Turno: %d\n", turno);
+			input++;
 		}
 
 		// Desenhado elementos do mapa (parede, chao, itens, jogador)
@@ -99,7 +100,6 @@ int main(void)
 				Armadilha(&player, matrix);
 				VoltarAoNormal(&player, matrix);
 				turno++;
-				input++;
 			}
 		}else if(EhValido(player, matrix)==1){
 			Move(&player, alt, larg);
@@ -109,9 +109,8 @@ int main(void)
 			Armadilha(&player, matrix);
 			EventoEspecial(&player, matrix);
 			turno++;
-			input++;
-		} else { MovimentoInvalido(player,matrix, &delay, key); 
-				if(MovimentoInvalido(player,matrix, &delay, key)){ input++; }}
+		} else  MovimentoInvalido(player,matrix, &delay, key); 
+				
 	
 
 			if(player.energia <= 0){
