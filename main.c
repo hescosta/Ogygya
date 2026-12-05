@@ -17,6 +17,7 @@ int main(void)
 	int dif2=0;
 	int larg, alt  , input = 0;
 	int key=0;
+	int count=0;
 	int turno =0;
 	char matrix[MAPA_MAX][MAPA_MAX] = {0};
 	FILE *arq;
@@ -120,12 +121,13 @@ int main(void)
 		dif2 = dif1 - dif2;
 		if(dif2==1){delay = delay +120;} 
 			if(player.energia <= 0){
-				DrawText("Derrota", 500, 300, 120, BLACK);
-				DrawText("Sair", 500, 400, 120, BLACK);
-				if((IsKeyPressedRepeat(KEY_W)) ||
-					(IsKeyPressedRepeat(KEY_A)) ||
-					(IsKeyPressedRepeat( KEY_S)) ||
-					(IsKeyPressedRepeat( KEY_D))){
+				DrawText("Derrota", 480, 280, 120, BLACK);
+				DrawText("Sair", 700, 400, 120, BLACK);
+				if((IsKeyPressed(KEY_W)) ||
+					(IsKeyPressed(KEY_A)) ||
+					(IsKeyPressed( KEY_S)) ||
+					(IsKeyPressed( KEY_D))){count=count+1;}
+				if(count==2){
 				CloseWindow(); 
 				return 0;
 			}}
