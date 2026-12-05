@@ -83,7 +83,7 @@ int main(void)
 			printf("Input: %d\n",input);
 			printf(" Turno: %d\n", turno);
 			input++;
-			printf("dif1: %d dif2: %d \n", dif1 , dif2);
+			printf("dif1: %d \n", dif1 );
 		}
 
 		// Desenhado elementos do mapa (parede, chao, itens, jogador)
