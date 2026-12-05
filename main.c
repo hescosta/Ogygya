@@ -120,9 +120,12 @@ int main(void)
 		dif2 = dif1 - dif2;
 		if(dif2==1){delay = delay +120;} 
 			if(player.energia <= 0){
-				DrawText("Derrota", 500, 300, 120, RED);
-					if(1==1){
-				WaitTime(5);
+				DrawText("Derrota", 500, 300, 120, BLACK);
+				DrawText("Sair", 500, 400, 120, BLACK);
+				if((IsKeyPressed(KEY_W)) ||
+					(IsKeyPressed(KEY_A)) ||
+					(IsKeyPressed(int KEY_S)) ||
+					(IsKeyPressed(int KEY_D))){
 				CloseWindow(); 
 				return 0;
 			}}
