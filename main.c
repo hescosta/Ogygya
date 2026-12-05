@@ -114,7 +114,7 @@ int main(void)
 		} 
 dif2 = input - turno;
 		
-		if((dif2-dif1)==0) MovimentoInvalido(player,matrix, &delay, key);} 
+		if((dif2-dif1)==0) {MovimentoInvalido(player,matrix, &delay, key);} 
 				
 	
 
