@@ -124,8 +124,8 @@ int main(void)
 				DrawText("Sair", 500, 400, 120, BLACK);
 				if((IsKeyPressed(KEY_W)) ||
 					(IsKeyPressed(KEY_A)) ||
-					(IsKeyPressed(int KEY_S)) ||
-					(IsKeyPressed(int KEY_D))){
+					(IsKeyPressed( KEY_S)) ||
+					(IsKeyPressed( KEY_D))){
 				CloseWindow(); 
 				return 0;
 			}}
