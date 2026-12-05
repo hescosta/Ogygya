@@ -83,6 +83,11 @@ int main(void)
 			printf("Estado: %d\n",player.estado);
 			printf("Input: %d\n",input);
 			printf(" Turno: %d\n", turno);
+			dif2 = dif1;
+		dif1 = input - turno;
+		dif2 = dif1 - dif2;
+		dif3 = 0;
+		if(dif2==1){dif3++;}
 			input++;
 			printf("dif1: %d dif2: %d dif3: %d \n", dif1 , dif2, dif3);
 		}
@@ -116,14 +121,6 @@ int main(void)
 		}else{ 
 
 	MovimentoInvalido(player,matrix, &delay, key);} 
-		dif2 = dif1;
-		dif1 = input - turno;
-		dif2 = dif1 - dif2;
-		dif3 = 0;
-		if(dif2==1){dif3++;}
-		
-		
-	
 
 			if(player.energia <= 0){
 				CloseWindow(); 
