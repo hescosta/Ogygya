@@ -69,6 +69,7 @@ int Move(Player *player,int alt , int larg){
 		player->posx = player->posx +1 ; return 1;
 	}}
 	else {  player->energia = player->energia+1; return 0;}
+	return -1;
 }
 
 int EhValido(Player p1, char matrix[][MAPA_MAX]){
