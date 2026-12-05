@@ -15,7 +15,7 @@ int main(void)
 	int delay = 0;
 	int dif1=0;
 	int dif2=0;
-	int di2=0;
+	int dif3=0;
 	int larg, alt  , input = 0;
 	int key=0;
 	int turno =0;
