@@ -15,6 +15,7 @@ int main(void)
 	int delay = 0;
 	int dif1=0;
 	int dif2=0;
+	int di2=0;
 	int larg, alt  , input = 0;
 	int key=0;
 	int turno =0;
@@ -83,7 +84,7 @@ int main(void)
 			printf("Input: %d\n",input);
 			printf(" Turno: %d\n", turno);
 			input++;
-			printf("dif1: %d dif2: %d\n", dif1 , dif2);
+			printf("dif1: %d dif2: %d dif3: %d \n", dif1 , dif2, dif3);
 		}
 
 		// Desenhado elementos do mapa (parede, chao, itens, jogador)
@@ -118,6 +119,7 @@ int main(void)
 		dif2 = dif1;
 		dif1 = input - turno;
 		dif2 = dif1 - dif2;
+		dif3 = dif3 + dif2;
 		
 		
 	
