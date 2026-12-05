@@ -59,7 +59,7 @@ int Move(Player *player,int alt , int larg){
 		player->posy = player->posy +1 ; return 1;
 	}}
 	else { player->energia = player->energia+1; return 0;}
-	if (!(player->posx-1 == 0)){
+	if (!(player->posx-1 == -1)){
 	if(IsKeyPressed(KEY_A)){ 
 		player->posx = player->posx -1 ; return 1;
 	}} 
