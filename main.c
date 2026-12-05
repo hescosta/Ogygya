@@ -73,7 +73,7 @@ int main(void)
         	//----------------------------------------------------------------------------------
         	BeginDrawing();
         	ClearBackground(RAYWHITE);
-            dif1 = input - turno;
+        
 		//Debugging: deletar depois
 		if(HaInput()){
 			printf("HaInput: %d\n",HaInput());
@@ -83,7 +83,7 @@ int main(void)
 			printf("Input: %d\n",input);
 			printf(" Turno: %d\n", turno);
 			input++;
-			printf("dif1: %d dif2: %d", dif1 , dif2);
+			printf("dif1: %d dif2: %d\n", dif1 , dif2);
 		}
 
 		// Desenhado elementos do mapa (parede, chao, itens, jogador)
@@ -115,7 +115,11 @@ int main(void)
 		}else{ 
 
 	MovimentoInvalido(player,matrix, &delay, key);} 
-				dif2 = input - turno;
+		dif2 = dif1
+		dif1 = input - turno;
+		dif2 = dif1 - dif2;
+		
+		
 	
 
 			if(player.energia <= 0){
