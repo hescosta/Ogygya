@@ -13,6 +13,8 @@ int main(void)
 	const int screenWidth = 1440;
 	const int screenHeight = 720;
 	int delay = 0;
+	int dif1=0;
+	int dif2=0;
 	int larg, alt  , input = 0;
 	int key=0;
 	int turno =0;
@@ -71,7 +73,7 @@ int main(void)
         	//----------------------------------------------------------------------------------
         	BeginDrawing();
         	ClearBackground(RAYWHITE);
-
+            dif1 = input - turno;
 		//Debugging: deletar depois
 		if(HaInput()){
 			printf("Input: %d\n",HaInput());
@@ -109,7 +111,10 @@ int main(void)
 			RecuperaEnergia(&player, matrix);
 			Armadilha(&player, matrix);
 			EventoEspecial(&player, matrix);
-		} else { MovimentoInvalido(player,matrix, &delay, key);} 
+		} 
+dif2 = input - turno;
+		
+		if((dif2-dif1)==0) MovimentoInvalido(player,matrix, &delay, key);} 
 				
 	
 
