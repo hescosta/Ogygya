@@ -103,13 +103,12 @@ int main(void)
 				turno++;
 			}
 		}else if(EhValido(player, matrix)==1){
-			Move(&player, alt, larg);
+			if (Move(&player, alt, larg)){ turno++;}
 			TiraEnergia(&player);
 			ComeCristal(&player, matrix);
 			RecuperaEnergia(&player, matrix);
 			Armadilha(&player, matrix);
 			EventoEspecial(&player, matrix);
-			turno++;
 		} else { MovimentoInvalido(player,matrix, &delay, key);} 
 				
 	
