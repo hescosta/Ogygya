@@ -122,10 +122,10 @@ int main(void)
 			if(player.energia <= 0){
 				DrawText("Derrota", 500, 300, 120, BLACK);
 				DrawText("Sair", 500, 400, 120, BLACK);
-				if((IsKeyPressed(KEY_W)) ||
-					(IsKeyPressed(KEY_A)) ||
-					(IsKeyPressed( KEY_S)) ||
-					(IsKeyPressed( KEY_D))){
+				if((IsKeyPressedRepeat(KEY_W)) ||
+					(IsKeyPressedRepeat(KEY_A)) ||
+					(IsKeyPressedRepeat( KEY_S)) ||
+					(IsKeyPressedRepeat( KEY_D))){
 				CloseWindow(); 
 				return 0;
 			}}
