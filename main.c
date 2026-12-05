@@ -13,7 +13,7 @@ int main(void)
 	const int screenWidth = 1440;
 	const int screenHeight = 720;
 	int delay = 0;
-	int larg, alt ,   , input = 0;
+	int larg, alt  , input = 0;
 	int key=0;
 	int turno =0;
 	char matrix[MAPA_MAX][MAPA_MAX] = {0};
