@@ -83,6 +83,7 @@ int main(void)
 			printf("Input: %d\n",input);
 			printf(" Turno: %d\n", turno);
 			input++;
+			printf("dif1: %d dif2: %d", dif1 , dif2);
 		}
 
 		// Desenhado elementos do mapa (parede, chao, itens, jogador)
@@ -113,7 +114,6 @@ int main(void)
 			EventoEspecial(&player, matrix);
 		} 
 dif2 = input - turno;
-		
 		if((dif2-dif1)==0) {MovimentoInvalido(player,matrix, &delay, key);} 
 				
 	
