@@ -76,7 +76,7 @@ int main(void)
             dif1 = input - turno;
 		//Debugging: deletar depois
 		if(HaInput()){
-			printf("Input: %d\n",HaInput());
+			printf("HaInput: %d\n",HaInput());
 			printf("Energia: %d\n",player.energia);
 			printf("Cristais: %d\n",player.cristais);
 			printf("Estado: %d\n",player.estado);
