@@ -114,6 +114,7 @@ void Armadilha(Player *player,Mapa *mapa){
 // adicionar no player.h depois
 void Vitoria(Player *player,Mapa *mapa){
 	if (mapa->matrix[player->posy][player->posx] == 'S' && player->cristais >= 3){
+		player->estado = VITORIA;
 		player->energia += 99999;
 		player->cor = GREEN;
 		mapa->matrix[player->posy][player->posx] = '.' ;
@@ -169,3 +170,14 @@ void AtualizaJogo(Player *player, Mapa *mapa)
 				printf("Turno %d\n",player->turno);
 	
 }
+
+// botar na player.h
+//
+// pergunta se o jogador quer jogar novamente ou sair do jogo
+/*
+void JogarNovamente(Player *player){
+	if (IsKeyPressed(KEY_R)){
+		player.estado = INICIO
+	}
+}
+*/

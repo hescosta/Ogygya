@@ -1,9 +1,32 @@
 #include <stdio.h>
 #include "mapa.h"
 #include "raylib.h"
-#define CC  (Color){52, 56, 66, 255 }      // Cinza para Caverna
-#define MT  (Color){ 122, 86, 62, 255 }      // Marrom de Trilha
 
+int CarregaMapa(Mapa *mapa){
+	FILE *arq;
+	arq = fopen(ARQUIVO_MAPA, "r");
+
+	if(arq == NULL){
+		fclose(arq);
+		printf("Erro de abertura na funcao carrega mapa \n");
+		return 1;
+	}else{
+		if(fscanf(arq, "%d %d\n",&(mapa->alt),&(mapa->larg)) == 0){
+			fclose(arq);
+			return 1;	
+		}
+
+		for(int i=0; i<mapa->alt; i++){
+			for(int j=0; j<mapa->larg+1; j++){
+				mapa->matrix[i][j] = getc(arq);
+				printf("%c ",mapa->matrix[i][j]);
+			}
+		}
+		printf("%d %d\n",mapa->alt,mapa->alt);
+		fclose(arq);
+		return 0;
+	}
+}
 
 void print_matrix(Mapa mapa){
 	for(int i=0; i<mapa.alt; i++){

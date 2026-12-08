@@ -2,9 +2,12 @@
 #include "mapa.h"
 
 //estados do player
+#define INICIO 3
+#define VITORIA 2
 #define ESCAVACAO 1
 #define NORMAL 0
 #define INVALIDO -1
+#define DERROTA -2
 
 typedef struct {
 	int	posx;

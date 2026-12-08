@@ -13,7 +13,6 @@ int main(void)
 	const int screenWidth = 1440;
 	const int screenHeight = 720;
 	Mapa mapa;
-	FILE *arq;
 
 	Player player = {
 		0, 	//posição x (horizontal, colunas)
@@ -28,26 +27,19 @@ int main(void)
 
 	InitWindow(screenWidth, screenHeight, "raylib [core] example - basic window");
     
-	//abrindo arquivo do mapa
-	arq = fopen("mapa.txt","r");
-	if(arq == NULL){
-		printf("Erro de abertura, encerrando...\n");
-	return 0;
-	}
     
 	//lendo valores do arquivo
-	fscanf(arq, "%d ",&mapa.alt);
-	fscanf(arq, "%d ",&mapa.larg);
+	if (CarregaMapa(&mapa)){
+		printf("Erro no carregamento do mapa\n");
+		return 1;
+	}
 
 	//tirar dps
 	printf("Altura: %d\n",mapa.alt);
 	printf("Largura: %d\n",mapa.larg);
 
-	for(int i=0; i<mapa.alt; i++){
-		for (int j=0; j<mapa.larg+1; j++){
-			mapa.matrix[i][j] = getc(arq);
-		}
-	}
+	
+	//fechando arquivo do mapa
 
 	print_matrix(mapa);
 
@@ -78,7 +70,10 @@ int main(void)
 		// é aqui onde se realiza os movimentos do jogador, interação com o mapa 
 		// e outras ações.
 		// O loop do jogo muda conforme o estado do jogo.
-		if(player.estado == NORMAL){
+		
+		if (player.estado == INICIO){
+			printf("asads\n");	
+		}else if(player.estado == NORMAL){
 			if (EhValido(&player, &mapa)){	
 				Move(&player);
 				TiraEnergia(&player);
@@ -109,6 +104,9 @@ int main(void)
 				MostraStatus(&player, &mapa);
 				printf("Turno %d\n",player.turno);
 			}
+		}else if (player.estado == VITORIA) {
+			DrawText("VITORIA!!!", 500, 300, 100, BLACK);
+			//JogarNovamente();
 		}else if(player.estado == INVALIDO){
 			DrawText("Movimento invalido" , 480, 50, 40, MAROON);
 			if (EhValido(&player, &mapa)){ //se houver algum movimento valido						       
