@@ -15,6 +15,14 @@ void PegarPosicao(Player *player,Mapa *mapa){
 	}
 }
 
+void ConfigurarPlayer(Player *player, Mapa *mapa){
+	PegarPosicao(player, mapa);
+	player->energia = 25;
+	player->cristais = 0;
+	player->estado = NORMAL;
+	player->turno = 0; 
+}
+
 // colocar na player.h depois
 int HaInput(void){
 	if(IsKeyPressed(KEY_W)){ 
@@ -112,16 +120,18 @@ void Armadilha(Player *player,Mapa *mapa){
 }
 
 // adicionar no player.h depois
-void Vitoria(Player *player,Mapa *mapa){
+void VerificaVitoria(Player *player,Mapa *mapa){
 	if (mapa->matrix[player->posy][player->posx] == 'S' && player->cristais >= 3){
 		player->estado = VITORIA;
-		player->energia += 99999;
-		player->cor = GREEN;
-		mapa->matrix[player->posy][player->posx] = '.' ;
-		DrawText("VITORIA!!!", 500, 300, 100, BLACK);	
 	}else if (mapa->matrix[player->posy][player->posx] == 'S'){
 		printf("Cristais insuficientes(3 necessarios");
 		DrawText("Cristais insuficientes(3 necessarios)", 500, 300, 100, BLACK);
+	}
+}
+
+void VerificaDerrota(Player *player){
+	if (player->energia <= 0){
+		player->estado = DERROTA;
 	}
 }
 
@@ -155,29 +165,33 @@ void MostraStatus(Player *player, Mapa *mapa){
 // Essa funcao executa um ciclo no estado NORMAL do player. Criei ela para resolver
 // um problema de pausa quando o estado do player muda de INVALIDO para NORMAL
 // talvez nao seja a melhor solucao e por isso estou documentando-a com esse comentario  
-void AtualizaJogo(Player *player, Mapa *mapa)
-{				Move(player);
-				TiraEnergia(player);
-				ComeCristal(player, mapa);
-				RecuperaEnergia(player, mapa);
-				Armadilha(player, mapa);
-				Vitoria(player, mapa);
-				EventoEspecial(player, mapa);
-				player->turno++;
+void AtualizaJogo(Player *player, Mapa *mapa){
+	Move(player);
+	TiraEnergia(player);
+	ComeCristal(player, mapa);
+	RecuperaEnergia(player, mapa);
+	Armadilha(player, mapa);
+	VerificaVitoria(player, mapa);
+	EventoEspecial(player, mapa);
+	player->turno++;
 
-				//debugging
-				MostraStatus(player, mapa);
-				printf("Turno %d\n",player->turno);
+	//debugging
+	MostraStatus(player, mapa);
+	printf("Turno %d\n",player->turno);
 	
 }
 
 // botar na player.h
 //
 // pergunta se o jogador quer jogar novamente ou sair do jogo
-/*
+
 void JogarNovamente(Player *player){
+	DrawText("Sair Q", 550, 400, 160, BLACK);
+	DrawText("Jogar novamente R ", 500, 400, 160, BLACK);
 	if (IsKeyPressed(KEY_R)){
-		player.estado = INICIO
+		player->estado = INICIO;
+	}else if (IsKeyPressed(KEY_Q)){
+		player->estado = SAIDA;
 	}
 }
-*/
+

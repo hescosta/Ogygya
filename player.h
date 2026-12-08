@@ -8,6 +8,7 @@
 #define NORMAL 0
 #define INVALIDO -1
 #define DERROTA -2
+#define SAIDA -3
 
 typedef struct {
 	int	posx;
@@ -20,6 +21,8 @@ typedef struct {
 }Player;
 
 void PegarPosicao(Player *player, Mapa *mapa);
+
+void ConfigurarPlayer(Player *player, Mapa *mapa);
 
 int HaInput(void);
 
@@ -37,7 +40,9 @@ void RecuperaEnergia(Player *player, Mapa *mapa);
 
 void Armadilha(Player *player, Mapa *mapa);
 
-void Vitoria(Player *player, Mapa *mapa);
+void VerificaVitoria(Player *player, Mapa *mapa);
+
+void VerificaDerrota(Player *player);
 
 void EventoEspecial(Player *player, Mapa *mapa);
 
@@ -46,3 +51,5 @@ void VoltarAoNormal(Player *player, Mapa *mapa);
 void MostraStatus(Player *player, Mapa *mapa);
 
 void AtualizaJogo(Player *player, Mapa *mapa);
+
+void JogarNovamente(Player *player);

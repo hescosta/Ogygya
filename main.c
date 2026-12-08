@@ -2,9 +2,6 @@
 #include "raylib.h"
 #include "player.h"
 
-#define CC  (Color){52, 56, 66, 255 }      // Cinza para Caverna
-#define MT  (Color){ 122, 86, 62, 255 }      // Marrom de Trilha
-
 
 int main(void)
 {
@@ -12,6 +9,8 @@ int main(void)
     //--------------------------------------------------------------------------------------
 	const int screenWidth = 1440;
 	const int screenHeight = 720;
+	const int CENTRO_X = screenWidth / 2
+	const int CENTRO_Y = screenHeight / 2
 	Mapa mapa;
 
 	Player player = {
@@ -59,7 +58,7 @@ int main(void)
         	// Draw
         	//----------------------------------------------------------------------------------
         	BeginDrawing();
-		
+			
 		ClearBackground(RAYWHITE);
 
 		// Desenhado elementos do mapa (parede, chao, itens, jogador)
@@ -72,7 +71,9 @@ int main(void)
 		// O loop do jogo muda conforme o estado do jogo.
 		
 		if (player.estado == INICIO){
-			printf("asads\n");	
+			CarregaMapa(&mapa);
+			ConfigurarPlayer(&player, &mapa);	
+
 		}else if(player.estado == NORMAL){
 			if (EhValido(&player, &mapa)){	
 				Move(&player);
@@ -80,7 +81,8 @@ int main(void)
 				ComeCristal(&player, &mapa);
 				RecuperaEnergia(&player, &mapa);
 				Armadilha(&player, &mapa);
-				Vitoria(&player, &mapa);
+				VerificaVitoria(&player, &mapa);
+				VerificaDerrota(&player);
 				EventoEspecial(&player, &mapa);
 				player.turno++;
 
@@ -90,6 +92,7 @@ int main(void)
 			} else if (HaInput()){
 				player.estado = INVALIDO;
 			}
+
 		}else if(player.estado == ESCAVACAO) {
 			if(HaInput()){
 				Move(&player);
@@ -97,7 +100,8 @@ int main(void)
 				ComeCristal(&player, &mapa);
 				RecuperaEnergia(&player, &mapa);
 				Armadilha(&player, &mapa);
-				Vitoria(&player, &mapa);
+				VerificaVitoria(&player, &mapa);
+				VerificaDerrota(&player);
 				VoltarAoNormal(&player, &mapa);
 
 				//debugging
@@ -105,21 +109,25 @@ int main(void)
 				printf("Turno %d\n",player.turno);
 			}
 		}else if (player.estado == VITORIA) {
-			DrawText("VITORIA!!!", 500, 300, 100, BLACK);
-			//JogarNovamente();
+			DrawText("VITORIA!!!", 500, 300, 100, DARKGREEN);
+			JogarNovamente(&player);
+
+		}else if (player.estado == DERROTA){
+			DrawText("DERROTA!!!", 500, 300, 100, MAROON);
+			JogarNovamente(&player);		
+
 		}else if(player.estado == INVALIDO){
 			DrawText("Movimento invalido" , 480, 50, 40, MAROON);
-			if (EhValido(&player, &mapa)){ //se houver algum movimento valido						       
+			if (EhValido(&player, &mapa)){ //se houver algum movimento valido			     
 				player.estado = NORMAL;//o estado do player volta ao normal
 				AtualizaJogo(&player, &mapa);
 			}
+		}else if(player.estado == SAIDA){
+			CloseWindow();
+			return 0;
 		}
-			
 
-			if(player.energia <= 0){
-				CloseWindow(); 
-				return 0;
-			}
+
 		 DrawText("Cristais 0/3", 1150, 10, 40, BLACK); 
 		DrawText("Energia 25/25", 1150, 50, 40, BLACK);
 	if(player.estado ==1){ DrawText("Habilidade Ativa", 480, 20, 60, BLACK);} 	
