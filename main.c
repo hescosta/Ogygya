@@ -1,10 +1,17 @@
 #include <stdio.h>
 #include "raylib.h"
-#include "mapa.h"
 #include "player.h"
 
 #define CC  (Color){52, 56, 66, 255 }      // Cinza para Caverna
 #define MT  (Color){ 122, 86, 62, 255 }      // Marrom de Trilha
+
+void MostraStatus(Player *player, Mapa *mapa){
+	printf("Input: %d\n",HaInput());
+	printf("Energia: %d\n",player->energia);
+	printf("Cristais: %d\n",player->cristais);
+	printf("Estado: %d\n",player->estado);
+	printf("Está dentro do mapa? :%d\n", EstaDentroDoMapa(player->posx, player->posy, mapa));
+}
 
 int main(void)
 {
@@ -12,8 +19,8 @@ int main(void)
     //--------------------------------------------------------------------------------------
 	const int screenWidth = 1440;
 	const int screenHeight = 720;
-	int larg, alt, turno = 0;
-	char matrix[MAPA_MAX][MAPA_MAX] = {0};
+	int turno = 0;
+	Mapa mapa;
 	FILE *arq;
 
 	Player player = {
@@ -36,29 +43,29 @@ int main(void)
 	}
     
 	//lendo valores do arquivo
-	fscanf(arq, "%d ",&alt);
-	fscanf(arq, "%d ",&larg);
+	fscanf(arq, "%d ",&mapa.alt);
+	fscanf(arq, "%d ",&mapa.larg);
 
 	//tirar dps
-	printf("Altura: %d\n",alt);
-	printf("Largura: %d\n",larg);
+	printf("Altura: %d\n",mapa.alt);
+	printf("Largura: %d\n",mapa.larg);
 
-	for(int i=0; i<alt; i++){
-		for (int j=0; j<larg+1; j++){
-			matrix[i][j] = getc(arq);
+	for(int i=0; i<mapa.alt; i++){
+		for (int j=0; j<mapa.larg+1; j++){
+			mapa.matrix[i][j] = getc(arq);
 		}
 	}
-	
-	print_matrix(alt, larg, matrix);
+
+	print_matrix(mapa);
 
 	//pegando posição do jogador
-	PegarPosicao(&player, matrix, alt, larg);
+	PegarPosicao(&player, &mapa);
 
 	SetTargetFPS(60);               // Set our game to run at 60 frames-per-second
 	//--------------------------------------------------------------------------------------
 
 	// Main game loop
-	while (!WindowShouldClose()){  // Checa se o valor que determina saida mudou
+	while (!WindowShouldClose()){  // Checa se o valor que determina saida mudo
 		// Update
         	//----------------------------------------------------------------------------------
         	// TODO: Update your variables here
@@ -68,18 +75,10 @@ int main(void)
         	//----------------------------------------------------------------------------------
         	BeginDrawing();
         	ClearBackground(RAYWHITE);
-
-		//Debugging: deletar depois
-		if(HaInput()){
-			printf("Input: %d\n",HaInput());
-			printf("Energia: %d\n",player.energia);
-			printf("Cristais: %d\n",player.cristais);
-			printf("Estado: %d\n",player.estado);
-			printf("Turno: %d\n",turno);
-		}
+		
 
 		// Desenhado elementos do mapa (parede, chao, itens, jogador)
-		desenha_mapa(larg, alt, matrix);
+		desenha_mapa(mapa);
 		DrawRectangle(player.posx*90, player.posy*90, 90, 90, player.cor);
 
 
@@ -87,27 +86,38 @@ int main(void)
 		// é aqui onde se realiza os movimentos do jogador, interação com o mapa 
 		// e outras ações.
 		// O loop do jogo muda conforme o estado do jogo.
-		if(player.estado == 1) {
+		if(player.estado == NORMAL){
+			if (EhValido(&player, &mapa)){
+				Move(&player);
+				TiraEnergia(&player);
+				ComeCristal(&player, &mapa);
+				RecuperaEnergia(&player, &mapa);
+				Armadilha(&player, &mapa);
+				Vitoria(&player, &mapa);
+				EventoEspecial(&player, &mapa);
+				turno++;
+
+				//debugging
+				MostraStatus(&player, &mapa);
+				printf("Turno %d\n",turno);
+
+			}
+		}else if(player.estado == ESCAVACAO) {
 			if(HaInput()){
 				Move(&player);
 				TiraEnergia(&player);
-				ComeCristal(&player, matrix);
-				RecuperaEnergia(&player, matrix);
-				Armadilha(&player, matrix);
-				Vitoria(&player, matrix);
-				VoltarAoNormal(&player, matrix);
+				ComeCristal(&player, &mapa);
+				RecuperaEnergia(&player, &mapa);
+				Armadilha(&player, &mapa);
+				Vitoria(&player, &mapa);
+				VoltarAoNormal(&player, &mapa);
+
+				//debugging
+				MostraStatus(&player, &mapa);
+				printf("Turno %d\n",turno);
 			}
-		}else if(EhValido(player, matrix)){
-			Move(&player);
-			TiraEnergia(&player);
-			ComeCristal(&player, matrix);
-			RecuperaEnergia(&player, matrix);
-			Armadilha(&player, matrix);
-			Vitoria(&player, matrix);
-			EventoEspecial(&player, matrix);
-			turno++;
 		}
-	
+			
 
 			if(player.energia <= 0){
 				CloseWindow(); 

@@ -1,10 +1,12 @@
 #include <stdio.h>
 #include "player.h"
+#define TRUE 1
+#define FALSE 0
 
-void PegarPosicao(Player *player, char matrix[][MAPA_MAX], int linhas, int colunas){
-	for(int i=0; i<linhas; i++){
-		for(int j=0; j<colunas; j++){
-			if (matrix[i][j] == 'P'){
+void PegarPosicao(Player *player,Mapa *mapa){
+	for(int i=0; i<mapa->alt; i++){
+		for(int j=0; j<mapa->larg; j++){
+			if (mapa->matrix[i][j] == 'P'){
 				player->posx = j;
 				player->posy = i;
 			}
@@ -23,13 +25,13 @@ int HaInput(void){
 	}else if(IsKeyPressed(KEY_D)){ 
 		return KEY_D;
 	}else{
-		return 0;
+		return FALSE;
 	}
 }
 
 // colocar na player.h depois
-void TiraEnergia(Player *p1){
-	p1->energia -= 1;
+void TiraEnergia(Player *player){
+	player->energia -= 1;
 }
 
 // colocar na player.h depois
@@ -48,72 +50,90 @@ void Move(Player *player){
 	}
 }
 
-int EhValido(Player p1, char matrix[][MAPA_MAX]){
-
-	if (IsKeyPressed(KEY_W) && matrix[p1.posy-1][p1.posx] == '#'){
-		return 0;
-	}else if (IsKeyPressed(KEY_A) && matrix[p1.posy][p1.posx-1] == '#'){
-		return 0;
-	}else if (IsKeyPressed(KEY_S) && matrix[p1.posy+1][p1.posx] == '#'){
-		return 0;
-	}else if (IsKeyPressed(KEY_D) && matrix[p1.posy][p1.posx+1] == '#'){
-		return 0;
-	}else if (!IsKeyPressed(KEY_W) && !IsKeyPressed(KEY_A) &&
-		  !IsKeyPressed(KEY_S) && !IsKeyPressed(KEY_D) ){
-		return 0;
-	
+// colocar na player.h depois
+int EstaDentroDoMapa(int x, int y, Mapa *mapa){
+	if (    (x >= 0 && x <= mapa->larg-1) &&
+		(y >= 0 && y <= mapa->alt-1)){
+		return TRUE;
 	}else{
-		return 1;
+		return FALSE;
 	}
 }
+
+int EhValido(Player *player, Mapa *mapa){
+	//Se a tecla apertada for uma tecla WASD,
+	//e se a posicao a nessa direcao nao for uma parede,
+	//e se o jogador estara dentro do mapa nessa posicao, entao
+	//o movimento eh valido, senao
+	//eh invalido
+	if ((IsKeyPressed(KEY_W) && mapa->matrix[player->posy-1][player->posx] != '#') && 
+	    EstaDentroDoMapa(player->posx, player->posy-1, mapa)){
+		return TRUE;
+
+	}else if ((IsKeyPressed(KEY_A) && mapa->matrix[player->posy][player->posx-1] != '#') && 
+	    EstaDentroDoMapa(player->posx-1, player->posy, mapa)){
+		return TRUE;
+
+	}else if ((IsKeyPressed(KEY_S) && mapa->matrix[player->posy+1][player->posx] != '#') && 
+	    EstaDentroDoMapa(player->posx, player->posy+1, mapa)){
+		return TRUE;
+
+	}else if ((IsKeyPressed(KEY_D) && mapa->matrix[player->posy][player->posx+1] != '#') && 
+	    EstaDentroDoMapa(player->posx+1, player->posy, mapa)){
+		return TRUE;
+	}else{
+		return FALSE;
+	}		
+}
+
 
 // funcoes de eventos (coleta de cristal, evento especial, armadilha etc...)
-void ComeCristal(Player *player, char matrix[][MAPA_MAX]){
-	if (matrix[player->posy][player->posx] == 'C'){
+void ComeCristal(Player *player,Mapa *mapa){
+	if (mapa->matrix[player->posy][player->posx] == 'C'){
 		player->cristais += 1;
-		matrix[player->posy][player->posx] = '.' ;	
+		mapa->matrix[player->posy][player->posx] = '.' ;	
 	}
 }
 
-void RecuperaEnergia(Player *player, char matrix[][MAPA_MAX]){
-	if (matrix[player->posy][player->posx] == 'R'){
+void RecuperaEnergia(Player *player,Mapa *mapa){
+	if (mapa->matrix[player->posy][player->posx] == 'R'){
 		player->energia += 5;
-		matrix[player->posy][player->posx] = '.' ;	
+		mapa->matrix[player->posy][player->posx] = '.' ;	
 	}
 }
 
 // adicionar no player.h depois
-void Armadilha(Player *player, char matrix[][MAPA_MAX]){
-	if (matrix[player->posy][player->posx] == 'A'){
+void Armadilha(Player *player,Mapa *mapa){
+	if (mapa->matrix[player->posy][player->posx] == 'A'){
 		player->energia -= 5;
-		matrix[player->posy][player->posx] = '.' ;	
+		mapa->matrix[player->posy][player->posx] = '.' ;	
 	}
 }
 
 // adicionar no player.h depois
-void Vitoria(Player *player, char matrix[][MAPA_MAX]){
-	if (matrix[player->posy][player->posx] == 'S' && player->cristais >= 3){
+void Vitoria(Player *player,Mapa *mapa){
+	if (mapa->matrix[player->posy][player->posx] == 'S' && player->cristais >= 3){
 		player->energia += 99999;
 		player->cor = GREEN;
-		matrix[player->posy][player->posx] = '.' ;
+		mapa->matrix[player->posy][player->posx] = '.' ;
 		DrawText("VITORIA!!!", 500, 300, 100, BLACK);	
-	}else if (matrix[player->posy][player->posx] == 'S'){
+	}else if (mapa->matrix[player->posy][player->posx] == 'S'){
 		printf("Cristais insuficientes(3 necessarios");
 		DrawText("Cristais insuficientes(3 necessarios)", 500, 300, 100, BLACK);
 	}
 }
 
-void EventoEspecial(Player *player, char matrix[][MAPA_MAX]){
-	if (matrix[player->posy][player->posx] == 'E'){
+void EventoEspecial(Player *player,Mapa *mapa){
+	if (mapa->matrix[player->posy][player->posx] == 'E'){
 		player->estado = 1;
 		player->cor = BLACK;
-		matrix[player->posy][player->posx] = '.' ;	
+		mapa->matrix[player->posy][player->posx] = '.' ;	
 	}
 }
 
-void VoltarAoNormal(Player *player, char matrix[][MAPA_MAX]){
-	if (matrix[player->posy][player->posx] == '#'){
-		matrix[player->posy][player->posx] = '.' ;	
+void VoltarAoNormal(Player *player,Mapa *mapa){
+	if (mapa->matrix[player->posy][player->posx] == '#'){
+		mapa->matrix[player->posy][player->posx] = '.' ;	
 		player->estado = 0;
 		player->cor = PINK;
 	}

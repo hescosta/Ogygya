@@ -1,6 +1,10 @@
 #include "raylib.h"
 #include "mapa.h"
 
+//estados do player
+#define ESCAVACAO 1
+#define NORMAL 0
+
 typedef struct {
 	int	posx;
 	int	posy;
@@ -10,7 +14,7 @@ typedef struct {
 	int estado;
 }Player;
 
-void PegarPosicao(Player *player, char matrix[][MAPA_MAX], int linhas, int colunas);
+void PegarPosicao(Player *player, Mapa *mapa);
 
 int HaInput(void);
 
@@ -18,16 +22,18 @@ void TiraEnergia(Player *p1);
 
 void Move(Player *player);
 
-int EhValido(Player p1, char matrix[][MAPA_MAX]);
+int EhValido(Player *player, Mapa *mapa);
 
-void ComeCristal(Player *player, char matrix[][MAPA_MAX]);
+int EstaDentroDoMapa(int x, int y, Mapa *mapa);
 
-void RecuperaEnergia(Player *player, char matrix[][MAPA_MAX]);
+void ComeCristal(Player *player, Mapa *mapa);
 
-void Armadilha(Player *player, char matrix[][MAPA_MAX]);
+void RecuperaEnergia(Player *player, Mapa *mapa);
 
-void Vitoria(Player *player, char matrix[][MAPA_MAX]);
+void Armadilha(Player *player, Mapa *mapa);
 
-void EventoEspecial(Player *player, char matrix[][MAPA_MAX]);
+void Vitoria(Player *player, Mapa *mapa);
 
-void VoltarAoNormal(Player *player, char matrix[][MAPA_MAX]);
+void EventoEspecial(Player *player, Mapa *mapa);
+
+void VoltarAoNormal(Player *player, Mapa *mapa);

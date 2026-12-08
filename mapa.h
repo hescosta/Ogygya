@@ -1,5 +1,11 @@
 #define MAPA_MAX 256
 
-void print_matrix(int alt, int larg, char matrix[MAPA_MAX][MAPA_MAX]);
+typedef struct Mapa{
+	int alt;
+	int larg;
+	char matrix[MAPA_MAX][MAPA_MAX];
+}Mapa;
 
-void desenha_mapa(int larg, int alt, char matrix[][MAPA_MAX]);
+void print_matrix(Mapa mapa);
+
+void desenha_mapa(Mapa mapa);
