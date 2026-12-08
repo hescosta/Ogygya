@@ -24,6 +24,7 @@ typedef struct {
 	int cristais;
 	Color cor;
 	int estado;
+	int subestado;
 	int turno;
 }Player;
 

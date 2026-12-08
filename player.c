@@ -125,7 +125,7 @@ void VerificaVitoria(Player *player,Mapa *mapa){
 		player->estado = VITORIA;
 	}else if (mapa->matrix[player->posy][player->posx] == 'S'){
 		printf("Cristais insuficientes(3 necessarios");
-		DrawText("Cristais insuficientes(3 necessarios)", 500, 300, 100, BLACK);
+		player->subestado = MSG_CRISTAIS;
 	}
 }
 

@@ -9,8 +9,8 @@ int main(void)
     //--------------------------------------------------------------------------------------
 	const int screenWidth = 1440;
 	const int screenHeight = 720;
-	const int CENTRO_X = screenWidth / 2;
-	const int CENTRO_Y = screenHeight / 2;
+	//const int CENTRO_X = screenWidth / 2;
+	//const int CENTRO_Y = screenHeight / 2;
 	char cristalbuffer[30], energiabuffer[30];
 	Mapa mapa;
 
@@ -20,7 +20,8 @@ int main(void)
 		25,	//quantidade de energia do jogador
 		0, 	//quantidade de cristais do jogador 
 		PINK, 	//cor do jogador
-		0,	//estado do jogador	
+		INICIO,	//estado do jogador	
+		0,	//subestado do jogador 
 		0	//turno do jogador
 	};
 
@@ -86,14 +87,12 @@ int main(void)
 				VerificaVitoria(&player, &mapa);
 				EventoEspecial(&player, &mapa);
 				player.turno++;
-
 				//debugging
 				MostraStatus(&player, &mapa);
 				printf("Turno %d\n",player.turno);
 			} else if (HaInput()){
 				player.estado = INVALIDO;
 			}
-
 		}else if(player.estado == ESCAVACAO) {
 			if(HaInput()){
 				Move(&player);
@@ -109,6 +108,7 @@ int main(void)
 				MostraStatus(&player, &mapa);
 				printf("Turno %d\n",player.turno);
 			}
+
 		}else if (player.estado == VITORIA) {
 			DrawText("VITORIA!!!", 500, 300, 100, DARKGREEN);
 			JogarNovamente(&player);
@@ -126,6 +126,14 @@ int main(void)
 		}else if(player.estado == SAIDA){
 			CloseWindow();
 			return 0;
+		}
+
+		// tratando subestados	
+		if (player.subestado == MSG_CRISTAIS){
+			DrawText("Cristais insuficientes(3 necessarios)", 500, 300, 100, BLACK);	
+			if (mapa.matrix[player.posy][player.posx] != 'S'){
+				player.subestado = NORMAL;
+			}
 		}
 
 		
