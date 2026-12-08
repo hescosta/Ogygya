@@ -3,6 +3,7 @@
 #define TRUE 1
 #define FALSE 0
 
+
 void PegarPosicao(Player *player,Mapa *mapa){
 	for(int i=0; i<mapa->alt; i++){
 		for(int j=0; j<mapa->larg; j++){
@@ -137,4 +138,34 @@ void VoltarAoNormal(Player *player,Mapa *mapa){
 		player->estado = 0;
 		player->cor = PINK;
 	}
+}
+
+void MostraStatus(Player *player, Mapa *mapa){
+	printf("Input: %d\n",HaInput());
+	printf("Energia: %d\n",player->energia);
+	printf("Cristais: %d\n",player->cristais);
+	printf("Estado: %d\n",player->estado);
+	printf("Está dentro do mapa? :%d\n", EstaDentroDoMapa(player->posx, player->posy, mapa));
+	printf("Turno: %d\n",player->turno);
+}
+
+// essa funcao atualiza o jogo, muda a posicao do player, calcula a interacao
+// com os elementos do mapa, gasta energia etc. 
+// Essa funcao executa um ciclo no estado NORMAL do player. Criei ela para resolver
+// um problema de pausa quando o estado do player muda de INVALIDO para NORMAL
+// talvez nao seja a melhor solucao e por isso estou documentando-a com esse comentario  
+void AtualizaJogo(Player *player, Mapa *mapa)
+{				Move(player);
+				TiraEnergia(player);
+				ComeCristal(player, mapa);
+				RecuperaEnergia(player, mapa);
+				Armadilha(player, mapa);
+				Vitoria(player, mapa);
+				EventoEspecial(player, mapa);
+				player->turno++;
+
+				//debugging
+				MostraStatus(player, mapa);
+				printf("Turno %d\n",player->turno);
+	
 }

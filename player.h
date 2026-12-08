@@ -4,6 +4,7 @@
 //estados do player
 #define ESCAVACAO 1
 #define NORMAL 0
+#define INVALIDO -1
 
 typedef struct {
 	int	posx;
@@ -12,6 +13,7 @@ typedef struct {
 	int cristais;
 	Color cor;
 	int estado;
+	int turno;
 }Player;
 
 void PegarPosicao(Player *player, Mapa *mapa);
@@ -37,3 +39,7 @@ void Vitoria(Player *player, Mapa *mapa);
 void EventoEspecial(Player *player, Mapa *mapa);
 
 void VoltarAoNormal(Player *player, Mapa *mapa);
+
+void MostraStatus(Player *player, Mapa *mapa);
+
+void AtualizaJogo(Player *player, Mapa *mapa);

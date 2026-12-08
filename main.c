@@ -5,13 +5,6 @@
 #define CC  (Color){52, 56, 66, 255 }      // Cinza para Caverna
 #define MT  (Color){ 122, 86, 62, 255 }      // Marrom de Trilha
 
-void MostraStatus(Player *player, Mapa *mapa){
-	printf("Input: %d\n",HaInput());
-	printf("Energia: %d\n",player->energia);
-	printf("Cristais: %d\n",player->cristais);
-	printf("Estado: %d\n",player->estado);
-	printf("Está dentro do mapa? :%d\n", EstaDentroDoMapa(player->posx, player->posy, mapa));
-}
 
 int main(void)
 {
@@ -19,7 +12,6 @@ int main(void)
     //--------------------------------------------------------------------------------------
 	const int screenWidth = 1440;
 	const int screenHeight = 720;
-	int turno = 0;
 	Mapa mapa;
 	FILE *arq;
 
@@ -29,7 +21,8 @@ int main(void)
 		25,	//quantidade de energia do jogador
 		0, 	//quantidade de cristais do jogador 
 		PINK, 	//cor do jogador
-		0	//estado do jogador	
+		0,	//estado do jogador	
+		0	//turno do jogador
 	};
 
 
@@ -74,20 +67,19 @@ int main(void)
         	// Draw
         	//----------------------------------------------------------------------------------
         	BeginDrawing();
-        	ClearBackground(RAYWHITE);
 		
+		ClearBackground(RAYWHITE);
 
 		// Desenhado elementos do mapa (parede, chao, itens, jogador)
 		desenha_mapa(mapa);
 		DrawRectangle(player.posx*90, player.posy*90, 90, 90, player.cor);
-
-
+		
 		// Lógica central do jogo
 		// é aqui onde se realiza os movimentos do jogador, interação com o mapa 
 		// e outras ações.
 		// O loop do jogo muda conforme o estado do jogo.
 		if(player.estado == NORMAL){
-			if (EhValido(&player, &mapa)){
+			if (EhValido(&player, &mapa)){	
 				Move(&player);
 				TiraEnergia(&player);
 				ComeCristal(&player, &mapa);
@@ -95,12 +87,13 @@ int main(void)
 				Armadilha(&player, &mapa);
 				Vitoria(&player, &mapa);
 				EventoEspecial(&player, &mapa);
-				turno++;
+				player.turno++;
 
 				//debugging
 				MostraStatus(&player, &mapa);
-				printf("Turno %d\n",turno);
-
+				printf("Turno %d\n",player.turno);
+			} else if (HaInput()){
+				player.estado = INVALIDO;
 			}
 		}else if(player.estado == ESCAVACAO) {
 			if(HaInput()){
@@ -114,7 +107,13 @@ int main(void)
 
 				//debugging
 				MostraStatus(&player, &mapa);
-				printf("Turno %d\n",turno);
+				printf("Turno %d\n",player.turno);
+			}
+		}else if(player.estado == INVALIDO){
+			DrawText("Movimento invalido" , 480, 50, 40, MAROON);
+			if (EhValido(&player, &mapa)){ //se houver algum movimento valido						       
+				player.estado = NORMAL;//o estado do player volta ao normal
+				AtualizaJogo(&player, &mapa);
 			}
 		}
 			
