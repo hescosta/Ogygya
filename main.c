@@ -82,8 +82,8 @@ int main(void)
 				ComeCristal(&player, &mapa);
 				RecuperaEnergia(&player, &mapa);
 				Armadilha(&player, &mapa);
-				VerificaVitoria(&player, &mapa);
 				VerificaDerrota(&player);
+				VerificaVitoria(&player, &mapa);
 				EventoEspecial(&player, &mapa);
 				player.turno++;
 
@@ -101,8 +101,8 @@ int main(void)
 				ComeCristal(&player, &mapa);
 				RecuperaEnergia(&player, &mapa);
 				Armadilha(&player, &mapa);
-				VerificaVitoria(&player, &mapa);
 				VerificaDerrota(&player);
+				VerificaVitoria(&player, &mapa);
 				VoltarAoNormal(&player, &mapa);
 
 				//debugging
