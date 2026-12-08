@@ -9,8 +9,9 @@ int main(void)
     //--------------------------------------------------------------------------------------
 	const int screenWidth = 1440;
 	const int screenHeight = 720;
-	const int CENTRO_X = screenWidth / 2
-	const int CENTRO_Y = screenHeight / 2
+	const int CENTRO_X = screenWidth / 2;
+	const int CENTRO_Y = screenHeight / 2;
+	char cristalbuffer[30], energiabuffer[30];
 	Mapa mapa;
 
 	Player player = {
@@ -127,9 +128,13 @@ int main(void)
 			return 0;
 		}
 
+		
+		//texto de status do jogo
+		snprintf(cristalbuffer, 30, "Cristais %d/3", player.cristais);
+		snprintf(energiabuffer, 30, "Energia %d/3", player.energia);
 
-		 DrawText("Cristais 0/3", 1150, 10, 40, BLACK); 
-		DrawText("Energia 25/25", 1150, 50, 40, BLACK);
+		 DrawText(cristalbuffer, 1150, 10, 40, BLACK); 
+		DrawText(energiabuffer, 1150, 50, 40, BLACK);
 	if(player.estado ==1){ DrawText("Habilidade Ativa", 480, 20, 60, BLACK);} 	
 		 EndDrawing();
 

@@ -10,6 +10,13 @@
 #define DERROTA -2
 #define SAIDA -3
 
+// estado que diz (cristais insuficientes). 
+// A única maneira que achei para fazer as mensagens de texto aparecerem na tela
+// por um turno foi fazendo diferentes estados de jogo. Dessa forma, o fluxo geral do
+// jogo eh alterado para ficar mostrando apenas a mensagem. 
+// Com certeza ha formas melhores de mostrar as mensagens, mas isso eh o que temos. 
+#define  MSG_CRISTAIS -4
+
 typedef struct {
 	int	posx;
 	int	posy;
