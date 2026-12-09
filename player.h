@@ -40,7 +40,7 @@ int HaInput(void);
 
 void TiraEnergia(Player *p1);
 
-void Move(Player *player);
+void Move(Player *player, int direcao);
 
 int EhValido(Player *player, Mapa *mapa);
 

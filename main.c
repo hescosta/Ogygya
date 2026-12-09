@@ -93,7 +93,7 @@ int main(void)
 			if (EhValido(&player, &mapa)){
 
 
-				Move(&player);
+				Move(&player, EhValido(&player, &mapa));
 				TiraEnergia(&player);
 				ComeCristal(&player, &mapa);
 				RecuperaEnergia(&player, &mapa);
@@ -114,7 +114,7 @@ int main(void)
 		}else if(player.estado == ESCAVACAO) {
 			DrawText("Habilidade Ativa", 480, 20, 60, BLACK);
 			if(HaInput()){
-				Move(&player);
+				Move(&player, HaInput());
 				TiraEnergia(&player);
 				ComeCristal(&player, &mapa);
 				RecuperaEnergia(&player, &mapa);

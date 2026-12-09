@@ -42,18 +42,19 @@ void TiraEnergia(Player *player){
 }
 void VerificarSaida(Player *player){
 if(IsKeyPressed(KEY_Q)== 1){player->estado = SAIDA;}}
+
 // colocar na player.h depois
-void Move(Player *player){
-	if(IsKeyPressed(KEY_W)){ 
+void Move(Player *player, int direcao){
+	if(direcao == KEY_W){ 
 		player->posy = player->posy -1 ;
 	}
-	else if(IsKeyPressed(KEY_S)){ 
+	else if(direcao == KEY_S){ 
 		player->posy = player->posy +1 ; 
 	}
-	else if(IsKeyPressed(KEY_A)){ 
+	else if(direcao == KEY_A){ 
 		player->posx = player->posx -1 ; 
 	} 
-	else if(IsKeyPressed(KEY_D)){ 
+	else if(direcao == KEY_D){ 
 		player->posx = player->posx +1 ; 
 	}
 }
@@ -76,19 +77,23 @@ int EhValido(Player *player, Mapa *mapa){
 	//eh invalido
 	if ((IsKeyPressed(KEY_W) && mapa->matrix[player->posy-1][player->posx] != '#') && 
 	    EstaDentroDoMapa(player->posx, player->posy-1, mapa)){
-		return TRUE;
+		printf("W EhValido LIGOU!!!\n");
+		return KEY_W;
 
 	}else if ((IsKeyPressed(KEY_A) && mapa->matrix[player->posy][player->posx-1] != '#') && 
 	    EstaDentroDoMapa(player->posx-1, player->posy, mapa)){
-		return TRUE;
+		printf("A EhValido LIGOU!!!\n");
+		return KEY_A;
 
 	}else if ((IsKeyPressed(KEY_S) && mapa->matrix[player->posy+1][player->posx] != '#') && 
 	    EstaDentroDoMapa(player->posx, player->posy+1, mapa)){
-		return TRUE;
+		printf("S EhValido LIGOU!!!\n");
+		return KEY_S;
 
 	}else if ((IsKeyPressed(KEY_D) && mapa->matrix[player->posy][player->posx+1] != '#') && 
 	    EstaDentroDoMapa(player->posx+1, player->posy, mapa)){
-		return TRUE;
+		printf("D EhValido LIGOU!!!\n");
+		return KEY_D;
 	}else{
 		return FALSE;
 	}		
@@ -173,7 +178,7 @@ void MostraStatus(Player *player, Mapa *mapa){
 // um problema de pausa quando o estado do player muda de INVALIDO para NORMAL
 // talvez nao seja a melhor solucao e por isso estou documentando-a com esse comentario  
 void AtualizaJogo(Player *player, Mapa *mapa){
-	Move(player);
+	Move(player, EhValido(player, mapa));
 	TiraEnergia(player);
 	ComeCristal(player, mapa);
 	RecuperaEnergia(player, mapa);
