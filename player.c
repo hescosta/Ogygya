@@ -136,7 +136,7 @@ void VerificaDerrota(Player *player){
 
 void VerificarDesistencia(Player *player){
 	if (IsKeyPressed(KEY_F)){
-		player->estado = DERROTA;
+		player->estado = DESISTENCIA;
 	}
 }
 
@@ -195,8 +195,6 @@ void JogarNovamente(Player *player){
 	DrawText("Jogar novamente R ", 60, 450, 80, BLACK);
 	if (IsKeyPressed(KEY_R)){
 		player->estado = INICIO;
-	}else if (IsKeyPressed(KEY_Q)){
-		player->estado = SAIDA;
 	}
 }
 
