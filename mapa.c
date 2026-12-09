@@ -26,13 +26,41 @@ int CarregaMapa(Mapa *mapa, Player *player){
 				printf("%c ",mapa->matrix[i][j]);
 			}
 		}
+		if(VerificaMapa(*mapa,*player) == 1){fclose(arq);}
 		printf("%d %d\n",mapa->alt,mapa->alt);
 		printf("%d %d\n",player->max_energia, player->min_cristais);
 		fclose(arq);
 		return 0;
 	}
 }
+int VerificaMapa(Mapa *mapa, Player *player, ){
+int i=0;
+int j=0;
+int count=0;
 
+if( (mapa->alt<1) || (mapa->larg<1)){
+			printf("Altura ou largura do mapa, menor que 1 \n");
+	return 1;
+}else if( (player->max_energia < 1) || (player->min_cristais <1)){
+	printf("Energia maxima ou minimo de cristais  , menor que 1 \n");
+	return 1;}
+for(i=0;i<mapa->alt; i++{
+	for( j=0; j<mapa->larg+1;j++{
+		if(mapa->matrix[i][j] == 'S'){;}
+		else if(mapa->matrix[i][j] == 'C'){;}
+		else if(mapa->matrix[i][j] == 'A'){;}
+		else if(mapa->matrix[i][j] == 'R'){;}
+		else if(mapa->matrix[i][j] == 'E'){;}
+		else if(mapa->matrix[i][j] == '.'){;}
+		else if(mapa->matrix[i][j] == '#'){;}
+		else if(mapa->matrix[i][j] == 'P'){count++;}
+		else {printf("Mapa invalido, caracterese não aceitos.\n"); return 1;}
+	}
+}
+	if(count != 0){printf("Mapa invalido, mais de um player.\n"); return 1;}
+	return 0;
+		
+}
 void print_matrix(Mapa mapa){
 	for(int i=0; i<mapa.alt; i++){
 		for(int j=0; j<mapa.larg; j++){
