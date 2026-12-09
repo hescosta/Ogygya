@@ -139,7 +139,7 @@ int main(void)
 		// valido e continuar parado por um turno, por isso eh necessario atualizar logo quando
 		// um movimento valido for detectado)
 		}else if(player.estado == INVALIDO){
-			DrawText("Movimento invalido" , 480, 50, 40, MAROON);
+			DrawText("Movimento invalido" , 480, 10, 40, MAROON);
 			if (EhValido(&player, &mapa)){ //se houver algum movimento valido			     
 				player.estado = NORMAL;//o estado do player volta ao normal
 				AtualizaJogo(&player, &mapa);
