@@ -78,6 +78,7 @@ int main(void)
 		
 	
 		VerificarDesistencia(&player);
+		VerificarSaida(IsKeyPressed(KEY_F));
 		
 		// Carrega o mapa (ou recarrega) e Reseta o player
 		// talvez fosse melhor trocar o nome da funcao ConfigurarPlayer
@@ -138,7 +139,7 @@ int main(void)
 			DrawText("DERROTA!!!", 500, 300, 100, MAROON);
 			JogarNovamente(&player);
 		}else if(player.estado == DESISTENCIA){
-			DrawText("DESISTENCIA!!!", 400, 300, 100,MAROON);
+			DrawText("DESISTENCIA!!!", 350, 300, 100,MAROON);
 			JogarNovamente(&player);
 
 		// Durante o estado INVALIDO, o alerta "Movimento invalido" eh desenhado na tela.
