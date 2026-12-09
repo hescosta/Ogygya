@@ -34,9 +34,9 @@ int CarregaMapa(Mapa *mapa, Player *player){
 	}
 }
 int VerificaMapa(Mapa *mapa, Player *player){
-int i=0;
-int j=0;
-int num_de_player=0;
+int i= 0;
+int j= 0;
+int num_de_player= 0;
 int numtotalchar = 0;
 
 if( (mapa->alt<1) || (mapa->larg<1)){
@@ -47,7 +47,7 @@ if( (mapa->alt<1) || (mapa->larg<1)){
 	return 1;}
 for(i=0;i<mapa->alt; i++){
 	for( j=0; j<mapa->larg+1;j++){
-		if(mapa->matrix[i][j] == 'S'){;}
+		if(mapa->matrix[i][j] == 'S'){numtotalchar++;}
 		else if(mapa->matrix[i][j] == 'C'){numtotalchar++;}
 		else if(mapa->matrix[i][j] == 'A'){numtotalchar++;}
 		else if(mapa->matrix[i][j] == 'R'){numtotalchar++;}
@@ -55,7 +55,7 @@ for(i=0;i<mapa->alt; i++){
 		else if(mapa->matrix[i][j] == '.'){numtotalchar++;}
 		else if(mapa->matrix[i][j] == '#'){numtotalchar++;}
 		else if(mapa->matrix[i][j] == 'P'){num_de_player++;numtotalchar++;}
-		else {printf("Mapa invalido, caracterese não aceitos.\n"); return 1;}
+		else {printf("Mapa invalido, caracteres nao aceitos.\n"); return 1;}
 	}
 }
 	if(numtotalchar == (mapa->alt * mapa->larg)){return 1; printf("Mapa com dimensoes erradas!");}
