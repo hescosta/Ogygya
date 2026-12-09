@@ -75,10 +75,15 @@ int main(void)
 	
 		VerificarDesistencia(&player);
 		
+		// Carrega o mapa (ou recarrega) e Reseta o player
+		// talvez fosse melhor trocar o nome da funcao ConfigurarPlayer
+		// para ResetarPlayer, mas enfim...
 		if (player.estado == INICIO){
 			CarregaMapa(&mapa, &player);
 			ConfigurarPlayer(&player, &mapa);	
-
+		
+		// Realiza o ciclo normal de jogo: checa possível colisao, movimenta o player,
+		// e calcula a interacao com os elementos do mapa
 		}else if(player.estado == NORMAL){
 			if (EhValido(&player, &mapa)){
 
@@ -98,6 +103,9 @@ int main(void)
 			} else if (HaInput()){
 				player.estado = INVALIDO;
 			}
+		
+		// Permite que o jogador cave paredes, destrua paredes. Nao checa colisao,
+		// mas checa se o player quebrou um bloco, se for o caso, o player volta ao NORMAL.
 		}else if(player.estado == ESCAVACAO) {
 			DrawText("Habilidade Ativa", 480, 20, 60, BLACK);
 			if(HaInput()){
@@ -115,29 +123,44 @@ int main(void)
 				printf("Turno %d\n",player.turno);
 			}
 
+		//Desenha o texto de vitória, e abre o menu de jogar novamente ou sair.
 		}else if (player.estado == VITORIA) {
 			DrawText("VITORIA!!!", 500, 300, 100, DARKGREEN);
 			JogarNovamente(&player);
 
+		//Desenha o texto de derrota, e abre o menu de jogar novamente ou sair. 
 		}else if (player.estado == DERROTA){
 			DrawText("DERROTA!!!", 500, 300, 100, MAROON);
 			JogarNovamente(&player);		
 
+		// Durante o estado INVALIDO, o alerta "Movimento invalido" eh desenhado na tela.
+		// O player sai do estado INVALIDO quando um movimento valido eh detectado, atualizando
+		// o jogo para um turno valido logo em seguida (se nao o usuario iria fazer um movimento 
+		// valido e continuar parado por um turno, por isso eh necessario atualizar logo quando
+		// um movimento valido for detectado)
 		}else if(player.estado == INVALIDO){
 			DrawText("Movimento invalido" , 480, 50, 40, MAROON);
 			if (EhValido(&player, &mapa)){ //se houver algum movimento valido			     
 				player.estado = NORMAL;//o estado do player volta ao normal
 				AtualizaJogo(&player, &mapa);
 			}
+
+		// Sai do jogo, fecha a janela e encerra o programa. 
 		}else if(player.estado == SAIDA){
 			CloseWindow();
 			return 0;
 		}
 
 		// tratando subestados	
+		// esse subestado acontece quando o player entra na area de vitoria mas ainda não tem os cristais suficientes. 
+		// Dessa forma, o player fica no subestado de MSG_CRISTAIS (mensagem dos cristais), o que faz um texto
+		// aparecer na tela.
+		// Essa foi a maneira que achamos para mostrar mensagens na tela sem utilizar delays. Tal tecnica é utilizada
+		// em outras partes do código como no estado INVALIDO, por exemplo.
 		if (player.subestado == MSG_CRISTAIS){
+			
 			snprintf(mincristalbuffer, 100, "Cristais insuficientes(%d necessarios)", player.min_cristais - player.cristais);
-			DrawText("Cristais insuficientes(3 necessarios)", 10, 300, 100, BLACK);	
+			DrawText("Cristais insuficientes(3 necessarios)", 350, 50, 40, MAROON);	
 			if (mapa.matrix[player.posy][player.posx] != 'S'){
 				player.subestado = NORMAL;
 			}
