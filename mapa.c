@@ -1,8 +1,8 @@
 #include <stdio.h>
-#include "mapa.h"
-#include "raylib.h"
+#include "player.h"
 
-int CarregaMapa(Mapa *mapa){
+
+int CarregaMapa(Mapa *mapa, Player *player){
 	FILE *arq;
 	arq = fopen(ARQUIVO_MAPA, "r");
 
@@ -15,6 +15,10 @@ int CarregaMapa(Mapa *mapa){
 			fclose(arq);
 			return 1;	
 		}
+		if((fscanf(arq, "%d %d\n", &(player->max_energia), &(player->min_cristais))) == 0){
+			fclose(arq);
+			return 1;	
+		}
 
 		for(int i=0; i<mapa->alt; i++){
 			for(int j=0; j<mapa->larg+1; j++){
@@ -23,6 +27,7 @@ int CarregaMapa(Mapa *mapa){
 			}
 		}
 		printf("%d %d\n",mapa->alt,mapa->alt);
+		printf("%d %d\n",player->max_energia, player->min_cristais);
 		fclose(arq);
 		return 0;
 	}

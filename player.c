@@ -1,8 +1,5 @@
 #include <stdio.h>
 #include "player.h"
-#define TRUE 1
-#define FALSE 0
-
 
 void PegarPosicao(Player *player,Mapa *mapa){
 	for(int i=0; i<mapa->alt; i++){
@@ -17,7 +14,7 @@ void PegarPosicao(Player *player,Mapa *mapa){
 
 void ConfigurarPlayer(Player *player, Mapa *mapa){
 	PegarPosicao(player, mapa);
-	player->energia = 25;
+	player->energia = player->max_energia;
 	player->cristais = 0;
 	player->estado = NORMAL;
 	player->turno = 0; 
@@ -121,16 +118,24 @@ void Armadilha(Player *player,Mapa *mapa){
 
 // adicionar no player.h depois
 void VerificaVitoria(Player *player,Mapa *mapa){
-	if (mapa->matrix[player->posy][player->posx] == 'S' && player->cristais >= 3){
+	if (mapa->matrix[player->posy][player->posx] == 'S' && player->cristais >= player->min_cristais){
 		player->estado = VITORIA;
 	}else if (mapa->matrix[player->posy][player->posx] == 'S'){
-		printf("Cristais insuficientes(3 necessarios");
+		printf("Cristais insuficientes(%d necessarios)\n",player->min_cristais);
 		player->subestado = MSG_CRISTAIS;
 	}
 }
 
 void VerificaDerrota(Player *player){
 	if (player->energia <= 0){
+		//debugging dlt depois
+		player->energia = 0;
+		player->estado = DERROTA;
+	}
+}
+
+void VerificarDesistencia(Player *player){
+	if (IsKeyPressed(KEY_F)){
 		player->estado = DERROTA;
 	}
 }
@@ -186,8 +191,8 @@ void AtualizaJogo(Player *player, Mapa *mapa){
 // pergunta se o jogador quer jogar novamente ou sair do jogo
 
 void JogarNovamente(Player *player){
-	DrawText("Sair Q", 550, 400, 160, BLACK);
-	DrawText("Jogar novamente R ", 500, 400, 160, BLACK);
+	DrawText("Sair Q", 950, 450, 80, BLACK);
+	DrawText("Jogar novamente R ", 60, 450, 80, BLACK);
 	if (IsKeyPressed(KEY_R)){
 		player->estado = INICIO;
 	}else if (IsKeyPressed(KEY_Q)){

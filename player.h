@@ -1,4 +1,3 @@
-#include "raylib.h"
 #include "mapa.h"
 
 //estados do player
@@ -17,17 +16,21 @@
 // Com certeza ha formas melhores de mostrar as mensagens, mas isso eh o que temos. 
 #define  MSG_CRISTAIS -4
 
+//todas as estruturas estao definidas na 'estruturas.h'
+/*
 typedef struct {
 	int	posx;
 	int	posy;
 	int energia;
+	int max_energia;
 	int cristais;
+	int min_cristais;
 	Color cor;
 	int estado;
 	int subestado;
 	int turno;
 }Player;
-
+*/
 void PegarPosicao(Player *player, Mapa *mapa);
 
 void ConfigurarPlayer(Player *player, Mapa *mapa);
@@ -51,6 +54,8 @@ void Armadilha(Player *player, Mapa *mapa);
 void VerificaVitoria(Player *player, Mapa *mapa);
 
 void VerificaDerrota(Player *player);
+
+void VerificarDesistencia(Player *player);
 
 void EventoEspecial(Player *player, Mapa *mapa);
 

@@ -1,7 +1,5 @@
 #include <stdio.h>
-#include "raylib.h"
 #include "player.h"
-
 
 int main(void)
 {
@@ -11,14 +9,16 @@ int main(void)
 	const int screenHeight = 720;
 	//const int CENTRO_X = screenWidth / 2;
 	//const int CENTRO_Y = screenHeight / 2;
-	char cristalbuffer[30], energiabuffer[30];
+	char cristalbuffer[30], energiabuffer[30], mincristalbuffer[30];
 	Mapa mapa;
 
 	Player player = {
 		0, 	//posição x (horizontal, colunas)
 		0, 	//posição y (vertical, linhas)
-		25,	//quantidade de energia do jogador
+		0,	//quantidade de energia do jogador
+		0,	//quantidade máxima de energia do jogador 
 		0, 	//quantidade de cristais do jogador 
+		0,	//quantidade minima de cristais para o jogador ganhar
 		PINK, 	//cor do jogador
 		INICIO,	//estado do jogador	
 		0,	//subestado do jogador 
@@ -30,7 +30,7 @@ int main(void)
     
     
 	//lendo valores do arquivo
-	if (CarregaMapa(&mapa)){
+	if (CarregaMapa(&mapa, &player)){
 		printf("Erro no carregamento do mapa\n");
 		return 1;
 	}
@@ -72,12 +72,17 @@ int main(void)
 		// e outras ações.
 		// O loop do jogo muda conforme o estado do jogo.
 		
+	
+		VerificarDesistencia(&player);
+		
 		if (player.estado == INICIO){
-			CarregaMapa(&mapa);
+			CarregaMapa(&mapa, &player);
 			ConfigurarPlayer(&player, &mapa);	
 
 		}else if(player.estado == NORMAL){
-			if (EhValido(&player, &mapa)){	
+			if (EhValido(&player, &mapa)){
+
+
 				Move(&player);
 				TiraEnergia(&player);
 				ComeCristal(&player, &mapa);
@@ -94,6 +99,7 @@ int main(void)
 				player.estado = INVALIDO;
 			}
 		}else if(player.estado == ESCAVACAO) {
+			DrawText("Habilidade Ativa", 480, 20, 60, BLACK);
 			if(HaInput()){
 				Move(&player);
 				TiraEnergia(&player);
@@ -130,7 +136,8 @@ int main(void)
 
 		// tratando subestados	
 		if (player.subestado == MSG_CRISTAIS){
-			DrawText("Cristais insuficientes(3 necessarios)", 500, 300, 100, BLACK);	
+			snprintf(mincristalbuffer, 100, "Cristais insuficientes(%d necessarios)", player.min_cristais - player.cristais);
+			DrawText("Cristais insuficientes(3 necessarios)", 10, 300, 100, BLACK);	
 			if (mapa.matrix[player.posy][player.posx] != 'S'){
 				player.subestado = NORMAL;
 			}
@@ -138,12 +145,12 @@ int main(void)
 
 		
 		//texto de status do jogo
-		snprintf(cristalbuffer, 30, "Cristais %d/3", player.cristais);
-		snprintf(energiabuffer, 30, "Energia %d/3", player.energia);
+		snprintf(cristalbuffer, 30, "Cristais %d/%d", player.cristais, player.min_cristais);
+		snprintf(energiabuffer, 30, "Energia %d/%d", player.energia, player.max_energia);
 
 		 DrawText(cristalbuffer, 1150, 10, 40, BLACK); 
 		DrawText(energiabuffer, 1150, 50, 40, BLACK);
-	if(player.estado ==1){ DrawText("Habilidade Ativa", 480, 20, 60, BLACK);} 	
+
 		 EndDrawing();
 
         	//----------------------------------------------------------------------------------
