@@ -17,7 +17,8 @@ void ConfigurarPlayer(Player *player, Mapa *mapa){
 	player->energia = player->max_energia;
 	player->cristais = 0;
 	player->estado = NORMAL;
-	player->turno = 0; 
+	player->turno = 0;
+	player->cor = PINK;
 }
 
 // colocar na player.h depois
