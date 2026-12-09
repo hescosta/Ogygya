@@ -47,13 +47,13 @@ void Move(Player *player){
 	if(IsKeyPressed(KEY_W)){ 
 		player->posy = player->posy -1 ;
 	}
-	if(IsKeyPressed(KEY_S)){ 
+	else if(IsKeyPressed(KEY_S)){ 
 		player->posy = player->posy +1 ; 
 	}
-	if(IsKeyPressed(KEY_A)){ 
+	else if(IsKeyPressed(KEY_A)){ 
 		player->posx = player->posx -1 ; 
 	} 
-	if(IsKeyPressed(KEY_D)){ 
+	else if(IsKeyPressed(KEY_D)){ 
 		player->posx = player->posx +1 ; 
 	}
 }
