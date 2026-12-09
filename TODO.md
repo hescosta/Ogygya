@@ -1,29 +1,28 @@
 TODO:
-1. Ajeitar o mapa (ele está desenhado na vertical) FEITO
-2. Desenhar os diferentes elementos do mapa FEITO
-3. Fazer movimentacao do jogador FEITO
-4. Fazer colisao do jogador FEITO
-5. Fazer coletaveis e vitoria do jogo FEITO
-6. Modulariação do código FEITO
+1. ~~Ajeitar o mapa (ele está desenhado na vertical) FEITO~~
+2. ~~Desenhar os diferentes elementos do mapa FEITO~~
+3. ~~Fazer movimentacao do jogador FEITO~~
+4. ~~Fazer colisao do jogador FEITO~~
+5. ~~Fazer coletaveis e vitoria do jogo FEITO~~
+6. ~~Modulariação do código FEITO~~
 
 7. atualizar a README.md, tem bem pouca coisa nela
-0. impedir que o jogador saia do mapa FEITO
-0. mostrar mensagem ao fazer movimento invalido FEITO
-0. no espaço de vitória, dizer quantos critais são necessários para ganhar
-8. deixar a função 'Move()' estritamente com a funcionalidade de movimento, pois ela também apaga os itens que foram pegos. Acho que é melhor que cada interação gerencie seu próprio desenho. FEITO
+0. ~~impedir que o jogador saia do mapa FEITO~~
+0. ~~mostrar mensagem ao fazer movimento invalido FEITO~~
+0. ~~no espaço de vitória, dizer quantos critais são necessários para ganhar~~
+8. ~~deixar a função 'Move()' estritamente com a funcionalidade de movimento, pois ela também apaga os itens que foram pegos. Acho que é melhor que cada interação gerencie seu próprio desenho. FEITO~~
 9. Decorar o jogo, deixar ele bonito
 10. Deixar o jogo divertido, mudar o mapa, talvez adicionar novas fases...
 
 ULTIMAS COISAS QUE FALTAM
-1. pegar energia e cristais do arquivo mapa.txt
-2. Botão de desistir
-3. impedir que a energia fique negativa (a armdilha pode fazer isso)
-4. mostrar turnos e última mensagem (???) 
-5. README
+1. ~~pegar energia e cristais do arquivo mapa.txt~~
+2. Botão de desistir* (eu fiz um botao que quando apertado abre a tela de derrota, sera que conta?)
+3. ~~impedir que a energia fique negativa (a armdilha pode fazer isso)~~
+4. ~~mostrar turnos~~ e última mensagem (???) (O jogo esta mostrando turnos, mas não a última mensagem) 
+5. README 
 6. RELATORIO TECNICO
 7. RELATORIO INDIVIDUAL
-8. SLIDES<F4>
-
+8. SLIDES
 
 -----
 
