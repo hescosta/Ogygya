@@ -78,7 +78,7 @@ int main(void)
 		
 	
 		VerificarDesistencia(&player);
-		VerificarSaida(IsKeyPressed(KEY_F));
+		VerificarSaida(IsKeyPressed(&player,KEY_F));
 		
 		// Carrega o mapa (ou recarrega) e Reseta o player
 		// talvez fosse melhor trocar o nome da funcao ConfigurarPlayer
