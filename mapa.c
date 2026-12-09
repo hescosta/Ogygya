@@ -33,7 +33,7 @@ int CarregaMapa(Mapa *mapa, Player *player){
 		return 0;
 	}
 }
-int VerificaMapa(Mapa *mapa, Player *player, ){
+int VerificaMapa(Mapa *mapa, Player *player){
 int i=0;
 int j=0;
 int count=0;
