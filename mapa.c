@@ -26,7 +26,7 @@ int CarregaMapa(Mapa *mapa, Player *player){
 				printf("%c ",mapa->matrix[i][j]);
 			}
 		}
-		if(VerificaMapa(&mapa,&player) == 1){fclose(arq); return 1;}
+		if(VerificaMapa(mapa,player) == 1){fclose(arq); return 1;}
 		printf("%d %d\n",mapa->alt,mapa->alt);
 		printf("%d %d\n",player->max_energia, player->min_cristais);
 		fclose(arq);
