@@ -40,7 +40,8 @@ int HaInput(void){
 void TiraEnergia(Player *player){
 	player->energia -= 1;
 }
-
+void VerificarSaida(Player *player){
+if(IsKeyPressed(KEY_F)== 1){player->estado = SAIDA;}}
 // colocar na player.h depois
 void Move(Player *player){
 	if(IsKeyPressed(KEY_W)){ 
