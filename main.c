@@ -136,7 +136,10 @@ int main(void)
 		//Desenha o texto de derrota, e abre o menu de jogar novamente ou sair. 
 		}else if (player.estado == DERROTA){
 			DrawText("DERROTA!!!", 500, 300, 100, MAROON);
-			JogarNovamente(&player);		
+			JogarNovamente(&player);
+		}else if(player.estado == DESISTENCIA){
+			DrawTexte("DESISTENCIA!!!", 400, 300, 100,MAROON);
+			JogarNovamente(&player);
 
 		// Durante o estado INVALIDO, o alerta "Movimento invalido" eh desenhado na tela.
 		// O player sai do estado INVALIDO quando um movimento valido eh detectado, atualizando
