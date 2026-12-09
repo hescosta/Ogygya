@@ -78,7 +78,7 @@ int main(void)
 		
 	
 		VerificarDesistencia(&player);
-		VerificarSaida(&player));
+		VerificarSaida(&player);
 		
 		// Carrega o mapa (ou recarrega) e Reseta o player
 		// talvez fosse melhor trocar o nome da funcao ConfigurarPlayer
