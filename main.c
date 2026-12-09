@@ -182,8 +182,8 @@ int main(void)
 		snprintf(energiabuffer, MAX_STRING, "Energia %d/%d", player.energia, player.max_energia);
 
 		DrawText(turnobuffer, 40, 50, 40, BLACK);
-		DrawText(cristalbuffer, 1150, 10, 40, BLACK); 
-		DrawText(energiabuffer, 1150, 50, 40, BLACK);
+		DrawText(cristalbuffer, 1130, 10, 40, BLACK); 
+		DrawText(energiabuffer, 1130, 50, 40, BLACK);
 
 		 EndDrawing();
 
