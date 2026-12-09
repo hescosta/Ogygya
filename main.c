@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "player.h"
+#define MAX_STRING 100
 
 int main(void)
 {
@@ -9,7 +10,10 @@ int main(void)
 	const int screenHeight = 720;
 	//const int CENTRO_X = screenWidth / 2;
 	//const int CENTRO_Y = screenHeight / 2;
-	char cristalbuffer[30], energiabuffer[30], mincristalbuffer[30];
+	char cristalbuffer[MAX_STRING], 
+	energiabuffer[MAX_STRING], 
+	mincristalbuffer[MAX_STRING], 
+	turnobuffer[MAX_STRING];
 	Mapa mapa;
 
 	Player player = {
@@ -117,6 +121,7 @@ int main(void)
 				VerificaDerrota(&player);
 				VerificaVitoria(&player, &mapa);
 				VoltarAoNormal(&player, &mapa);
+				player.turno++;
 
 				//debugging
 				MostraStatus(&player, &mapa);
@@ -168,10 +173,12 @@ int main(void)
 
 		
 		//texto de status do jogo
-		snprintf(cristalbuffer, 30, "Cristais %d/%d", player.cristais, player.min_cristais);
-		snprintf(energiabuffer, 30, "Energia %d/%d", player.energia, player.max_energia);
+		snprintf(turnobuffer, MAX_STRING, "Turno: %d", player.turno);
+		snprintf(cristalbuffer, MAX_STRING, "Cristais %d/%d", player.cristais, player.min_cristais);
+		snprintf(energiabuffer, MAX_STRING, "Energia %d/%d", player.energia, player.max_energia);
 
-		 DrawText(cristalbuffer, 1150, 10, 40, BLACK); 
+		DrawText(turnobuffer, 40, 50, 40, BLACK);
+		DrawText(cristalbuffer, 1150, 10, 40, BLACK); 
 		DrawText(energiabuffer, 1150, 50, 40, BLACK);
 
 		 EndDrawing();
