@@ -41,7 +41,7 @@ void TiraEnergia(Player *player){
 	player->energia -= 1;
 }
 void VerificarSaida(Player *player){
-if(IsKeyPressed(KEY_F)== 1){player->estado = SAIDA;}}
+if(IsKeyPressed(KEY_Q)== 1){player->estado = SAIDA;}}
 // colocar na player.h depois
 void Move(Player *player){
 	if(IsKeyPressed(KEY_W)){ 
