@@ -47,8 +47,7 @@ if( (mapa->alt<1) || (mapa->larg<1)){
 	return 1;}
 for(i=0;i<mapa->alt; i++){
 	for( j=0; j<mapa->larg;j++){
-		if(mapa->matrix[i][j] == ' '){printf("Espaço vazio na linha"); return 1;}
-        else if(mapa->matrix[i][j] == 'S'){numtotalchar++;}
+        if(mapa->matrix[i][j] == 'S'){numtotalchar++;}
 		else if(mapa->matrix[i][j] == 'C'){numtotalchar++;}
 		else if(mapa->matrix[i][j] == 'A'){numtotalchar++;}
 		else if(mapa->matrix[i][j] == 'R'){numtotalchar++;}
@@ -56,7 +55,7 @@ for(i=0;i<mapa->alt; i++){
 		else if(mapa->matrix[i][j] == '.'){numtotalchar++;}
 		else if(mapa->matrix[i][j] == '#'){numtotalchar++;}
 		else if(mapa->matrix[i][j] == 'P'){num_de_player++;numtotalchar++;}
-		else {	printf("(%c) ",mapa->matrix[i][j]); printf("Mapa invalido, caracteres nao aceitos.\n"); return 1;}
+		else {	printf("(%c) ",mapa->matrix[i][j]); printf("Mapa invalido, caracteres nao aceitos(ou caracteres não pertencentes ao mapa ou espaço que implica em linha vazia.\n"); return 1;}
 	}
 }
 	if(numtotalchar != (mapa->alt * mapa->larg)){printf("Mapa com dimensoes erradas!\n");return 1;}
