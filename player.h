@@ -8,6 +8,7 @@
 #define INVALIDO -1
 #define DERROTA -2
 #define SAIDA -3
+#define DESISTENCIA -4
 
 // estado que diz (cristais insuficientes). 
 // A única maneira que achei para fazer as mensagens de texto aparecerem na tela
