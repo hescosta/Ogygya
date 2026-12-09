@@ -13,6 +13,8 @@ typedef struct Mapa{
 */
 int CarregaMapa(Mapa *mapa, Player *player);
 
+int VerificaMapa(Mapa *mapa, Player *player);
+
 void print_matrix(Mapa mapa);
 
 void desenha_mapa(Mapa mapa);
