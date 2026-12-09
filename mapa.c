@@ -45,8 +45,8 @@ if( (mapa->alt<1) || (mapa->larg<1)){
 }else if( (player->max_energia < 1) || (player->min_cristais <1)){
 	printf("Energia maxima ou minimo de cristais  , menor que 1 \n");
 	return 1;}
-for(i=0;i<mapa->alt; i++{
-	for( j=0; j<mapa->larg+1;j++{
+for(i=0;i<mapa->alt; i++){
+	for( j=0; j<mapa->larg+1;j++){
 		if(mapa->matrix[i][j] == 'S'){;}
 		else if(mapa->matrix[i][j] == 'C'){numtotalchar++;}
 		else if(mapa->matrix[i][j] == 'A'){numtotalchar++;}
