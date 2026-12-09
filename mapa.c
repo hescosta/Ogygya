@@ -55,7 +55,7 @@ for(i=0;i<mapa->alt; i++){
 		else if(mapa->matrix[i][j] == '.'){numtotalchar++;}
 		else if(mapa->matrix[i][j] == '#'){numtotalchar++;}
 		else if(mapa->matrix[i][j] == 'P'){num_de_player++;numtotalchar++;}
-		else {	printf("%c ",mapa->matrix[i][j]); printf("Mapa invalido, caracteres nao aceitos.\n"); return 1;}
+		else {	printf("(%c) ",mapa->matrix[i][j]); printf("Mapa invalido, caracteres nao aceitos.\n"); return 1;}
 	}
 }
 	if(numtotalchar == (mapa->alt * mapa->larg)){return 1; printf("Mapa com dimensoes erradas!");}
