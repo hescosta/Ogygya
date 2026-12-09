@@ -138,7 +138,7 @@ int main(void)
 			DrawText("DERROTA!!!", 500, 300, 100, MAROON);
 			JogarNovamente(&player);
 		}else if(player.estado == DESISTENCIA){
-			DrawTexte("DESISTENCIA!!!", 400, 300, 100,MAROON);
+			DrawText("DESISTENCIA!!!", 400, 300, 100,MAROON);
 			JogarNovamente(&player);
 
 		// Durante o estado INVALIDO, o alerta "Movimento invalido" eh desenhado na tela.
