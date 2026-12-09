@@ -58,7 +58,7 @@ for(i=0;i<mapa->alt; i++){
 		else {	printf("(%c) ",mapa->matrix[i][j]); printf("Mapa invalido, caracteres nao aceitos.\n"); return 1;}
 	}
 }
-	if(numtotalchar != (mapa->alt * mapa->larg)){printf("Mapa com dimensoes erradas!");return 1;}
+	if(numtotalchar != (mapa->alt * mapa->larg)){printf("Mapa com dimensoes erradas!\n");return 1;}
 	if(num_de_player != 1){printf("Mapa invalido, mais ou menos que um player.\n"); return 1;}
 	return 0;
 		
