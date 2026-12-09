@@ -46,7 +46,7 @@ if( (mapa->alt<1) || (mapa->larg<1)){
 	return 1;}
 for(i=0;i<mapa->alt; i++){
 	for( j=0; j<mapa->larg;j++){
-        if(mapa->matrix[i][j] == 'S'){numtotalchar++;}
+        if(mapa->matrix[i][j] == 'S'){;}
 		else if(mapa->matrix[i][j] == 'C'){;}
 		else if(mapa->matrix[i][j] == 'A'){;}
 		else if(mapa->matrix[i][j] == 'R'){;}
