@@ -36,7 +36,8 @@ int CarregaMapa(Mapa *mapa, Player *player){
 int VerificaMapa(Mapa *mapa, Player *player){
 int i=0;
 int j=0;
-int count=0;
+int num_de_player=0;
+int numtotalchar = 0;
 
 if( (mapa->alt<1) || (mapa->larg<1)){
 			printf("Altura ou largura do mapa, menor que 1 \n");
@@ -47,17 +48,18 @@ if( (mapa->alt<1) || (mapa->larg<1)){
 for(i=0;i<mapa->alt; i++{
 	for( j=0; j<mapa->larg+1;j++{
 		if(mapa->matrix[i][j] == 'S'){;}
-		else if(mapa->matrix[i][j] == 'C'){;}
-		else if(mapa->matrix[i][j] == 'A'){;}
-		else if(mapa->matrix[i][j] == 'R'){;}
-		else if(mapa->matrix[i][j] == 'E'){;}
-		else if(mapa->matrix[i][j] == '.'){;}
-		else if(mapa->matrix[i][j] == '#'){;}
-		else if(mapa->matrix[i][j] == 'P'){count++;}
+		else if(mapa->matrix[i][j] == 'C'){numtotalchar++};
+		else if(mapa->matrix[i][j] == 'A'){numtotalchar++;}
+		else if(mapa->matrix[i][j] == 'R'){numtotalchar++;}
+		else if(mapa->matrix[i][j] == 'E'){numtotalchar++;}
+		else if(mapa->matrix[i][j] == '.'){numtotalchar++;}
+		else if(mapa->matrix[i][j] == '#'){numtotalchar++;}
+		else if(mapa->matrix[i][j] == 'P'){num_de_player++;numtotalchar++;}
 		else {printf("Mapa invalido, caracterese não aceitos.\n"); return 1;}
 	}
 }
-	if(count != 1){printf("Mapa invalido, mais ou menos que um player.\n"); return 1;}
+	if(numtotalchar == (mapa->alta * mapa->larg){return 1; printf("Mapa com dimensoes erradas!");}
+	if(num_de_player != 1){printf("Mapa invalido, mais ou menos que um player.\n"); return 1;}
 	return 0;
 		
 }
