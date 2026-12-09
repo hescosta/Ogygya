@@ -50,7 +50,7 @@ void ComeCristal(Player *player, Mapa *mapa);
 
 void RecuperaEnergia(Player *player, Mapa *mapa);
 
-void VerificarSaida)Player *player);
+void VerificarSaida(Player *player);
 
 void Armadilha(Player *player, Mapa *mapa);
 
