@@ -57,7 +57,7 @@ for(i=0;i<mapa->alt; i++{
 		else {printf("Mapa invalido, caracterese não aceitos.\n"); return 1;}
 	}
 }
-	if(count != 0){printf("Mapa invalido, mais de um player.\n"); return 1;}
+	if(count != 1){printf("Mapa invalido, mais de um player.\n"); return 1;}
 	return 0;
 		
 }
