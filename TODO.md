@@ -20,9 +20,9 @@ ULTIMAS COISAS QUE FALTAM
 3. ~~impedir que a energia fique negativa (a armdilha pode fazer isso)~~
 4. ~~mostrar turnos~~ e última mensagem (???) (O jogo esta mostrando turnos, mas não a última mensagem) 
 5. README 
-6. RELATORIO TECNICO
-7. RELATORIO INDIVIDUAL
-8. SLIDES
+6. RELATORIO TECNICO Feito
+7. RELATORIO INDIVIDUAL Feito
+8. SLIDES Feito
 
 -----
 
